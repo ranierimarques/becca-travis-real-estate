@@ -42,7 +42,7 @@ export function WhiteGlove() {
             }}
           >
             <Hat variant="2">Meet Becca</Hat>
-            <S.Title>Huntsville&apos;s top real estate agent</S.Title>
+            <S.Title>What to expect when we work together</S.Title>
             <S.Paragraph>
               There are many reasons to use a real estate agent when purchasing a home.
               Here are three key reasons:
