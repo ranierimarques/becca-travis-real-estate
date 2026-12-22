@@ -161,7 +161,7 @@ export default function RelocationPage() {
         <p>Start with two addresses, one in each city. For a job at <a href="https://www.fbi.gov/about/huntsville">the FBI campus at Redstone Arsenal</a>, compare the drive to your authorized entrance. For Cummings Research Park, use the actual office entrance. A map pin in the middle of either campus can change which home looks closer.</p>
         <p>Here’s how I compare the tradeoff. If one home saves 12 minutes each way and you commute four days a week, that’s 96 minutes a week. Over 48 workweeks you’d save nearly 77 hours. Those are example numbers. Use your own drive times before deciding what a shorter trip is worth.</p>
         <p><Link href="/areas/madison">Explore Madison</Link> · <Link href="/areas/south-huntsville">Explore South Huntsville</Link> · <Link href="/areas/village-of-providence">Explore Village of Providence</Link></p>
-        <p>I’m Becca Travis, an Associate Broker with Coldwell Banker First. <Link href="/contact-us?intent=relocation">Send me two listing links and your move month</Link> and I’ll help compare the properties in English or Brazilian Portuguese. Keep work access details private.</p>
+        <p>I’m Becca Travis, an Associate Broker with Coldwell Banker First. <Link href="/consult">Send me two listing links and your move month</Link> and I’ll help compare the properties in English or Brazilian Portuguese. Keep work access details private.</p>
       </section>
       <AddressCheck />
       <section id="explore" className="content">
@@ -230,7 +230,6 @@ export default function RelocationPage() {
         </div>
         <div className="check-grid">
           <article>
-            <span>01</span>
             <h3>Test your commute</h3>
             <p>
               Map the exact home to the assigned entrance during your expected travel
@@ -245,7 +244,6 @@ export default function RelocationPage() {
             </a>
           </article>
           <article>
-            <span>02</span>
             <h3>Compare the full cost</h3>
             <p>
               Ask about taxes, insurance, utilities and financing for each address. Use
@@ -254,7 +252,6 @@ export default function RelocationPage() {
             <Link href="/mortgage-offer-comparison">Compare mortgage offers →</Link>
           </article>
           <article>
-            <span>03</span>
             <h3>Ask about your VA benefits</h3>
             <p>
               Some eligible borrowers are exempt from the VA funding fee. Ask your lender
@@ -307,14 +304,6 @@ export default function RelocationPage() {
           gap: 56px;
           align-items: center;
         }
-        .eyebrow {
-          color: #8d4967;
-          text-transform: uppercase;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          margin: 0 0 14px;
-        }
         h1 {
           color: #59223f;
           font-size: clamp(38px, 5vw, 60px);
@@ -339,14 +328,14 @@ export default function RelocationPage() {
         }
         .actions a,
         .source-links a,
-        .areas a,
-        .check-grid a {
+        .areas :global(a),
+        .check-grid :global(a) {
           color: #6d294c;
           font-size: 14px;
           font-weight: 600;
           text-underline-offset: 4px;
         }
-        .primary {
+        .relocation :global(.primary) {
           background: #6d294c;
           color: white !important;
           border-radius: 999px;
@@ -356,7 +345,7 @@ export default function RelocationPage() {
           font-size: 14px;
           font-weight: 600;
         }
-        .primary:hover {
+        .relocation :global(.primary:hover) {
           background: #54203b;
         }
         .hero-photo {
@@ -383,7 +372,7 @@ export default function RelocationPage() {
           font-weight: 500;
           margin: 0;
         }
-        .heading > p:not(.eyebrow),
+        .heading > p,
         .selected p,
         .areas p,
         .check-grid p,
@@ -450,9 +439,11 @@ export default function RelocationPage() {
           color: #46293a;
           margin: 0;
         }
-        .areas a {
+        .areas :global(a) {
           display: block;
-          margin-top: 13px;
+          text-decoration: underline;
+          padding: 6px 0;
+          margin-top: 8px;
         }
         .action-row span {
           color: #75676e;
@@ -480,7 +471,7 @@ export default function RelocationPage() {
           font-size: 20px;
           margin: 10px 0 0;
         }
-        .check-grid a {
+        .check-grid :global(a) {
           display: inline-block;
           margin-top: 16px;
         }
