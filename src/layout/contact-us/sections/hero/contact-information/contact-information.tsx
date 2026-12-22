@@ -8,7 +8,7 @@ export function ContactInformation() {
       <S.CardContainer>
         <S.Title>Contact information</S.Title>
         <S.Description>
-          I&apos;m ready to help you and take all your questions, get in touch!
+          Becca Travis · Associate Broker · Coldwell Banker First. Brokerage office at 2410 L &amp; N Drive, Suite C, Huntsville, AL 35801. Please contact me before visiting.
         </S.Description>
 
         <Flex
@@ -37,7 +37,7 @@ export function ContactInformation() {
 
             <Flex direction="column" align="start" css={{ gap: 4 }}>
               <S.ContactTitle>Email</S.ContactTitle>
-              <S.ContactInfo>becca@beccatravis.com</S.ContactInfo>
+              <S.ContactInfo><a style={{color:"inherit",textDecoration:"underline"}} href="mailto:becca@beccatravis.com">becca@beccatravis.com</a></S.ContactInfo>
             </Flex>
           </S.Contact>
 
@@ -48,7 +48,7 @@ export function ContactInformation() {
 
             <Flex direction="column" align="start" css={{ gap: 4 }}>
               <S.ContactTitle>Phone number</S.ContactTitle>
-              <S.ContactInfo>(256) 318-9066</S.ContactInfo>
+              <S.ContactInfo><a style={{color:"inherit",textDecoration:"underline"}} href="tel:+12563189066">(256) 318-9066</a></S.ContactInfo>
             </Flex>
           </S.Contact>
         </Flex>
