@@ -1,0 +1,31 @@
+{
+  "coverage": "Huntsville and Madison County, Alabama",
+  "currency": "USD",
+  "url": "https://beccatravis.com/market-brief",
+  "reviewed": "2026-12-21",
+  "observations": [
+    {
+      "period": "2026-11",
+      "type": "All reported residential",
+      "sales": 478,
+      "medianSalePrice": 345000,
+      "averageDaysOnMarket": 61,
+      "activeListings": 2741,
+      "source": "https://haar.realtor/nov26/"
+    },
+    {
+      "period": "2026-10",
+      "type": "Single-family including patio homes",
+      "sales": 527,
+      "medianSalePrice": 337897,
+      "source": "https://valleymls-public.stats.showingtime.com/docs/mmi/x/HuntsvilleMadisonCounty?src=map#page=2"
+    },
+    {
+      "period": "2026-10",
+      "type": "Townhouses and condos",
+      "sales": 30,
+      "medianSalePrice": 268950,
+      "source": "https://valleymls-public.stats.showingtime.com/docs/mmi/x/HuntsvilleMadisonCounty?src=map#page=2"
+    }
+  ]
+}
