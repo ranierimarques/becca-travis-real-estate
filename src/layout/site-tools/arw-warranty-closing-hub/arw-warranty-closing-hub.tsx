@@ -377,7 +377,7 @@ export function ArwWarrantyClosingHub() {
           </div>
         </div>
 
-        <aside className="systems-panel">
+        <div className="systems-panel">
           <div className="panel-heading compact">
             <span>02</span>
             <div>
@@ -446,7 +446,7 @@ export function ArwWarrantyClosingHub() {
             This checklist prioritizes document review. It does not estimate breakdown
             risk, repair cost, eligibility, or whether a specific item is covered.
           </p>
-        </aside>
+        </div>
       </div>
 
       <div className="closing-grid">
@@ -985,8 +985,8 @@ export function ArwWarrantyClosingHub() {
           font-size: 27px;
         }
         .plan-card > small {
-          color: #8b7c83;
-          font-size: 8px;
+          color: #58434e;
+          font-size: 12px;
           text-transform: uppercase;
         }
         .plan-card > p {
