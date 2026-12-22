@@ -1,4 +1,5 @@
 import type { NextPage } from 'next'
+import Link from 'next/link'
 import Head from 'next/head'
 import { MetaSEO } from '@/common'
 import { ListingPlanner } from '@/layout/listing-planner'
@@ -133,6 +134,10 @@ const Page: NextPage = () => {
         />
       </Head>
       <ListingPlanner />
+      <section aria-label="Seller resources" style={{padding:28,lineHeight:1.8,textAlign:'center',color:'#532340',background:'#fff5ef'}}>
+        <h2>Before you list</h2>
+        <p style={{textDecoration:'underline'}}><Link href="/move-tools#seller">Compare offers after expenses</Link> · <Link href="/consult?intent=equity">Request an equity review</Link> · <a href="https://www.zillow.com/profile/beccatravis256">Read client reviews and see sales on Zillow</a></p>
+      </section>
     </>
   )
 }

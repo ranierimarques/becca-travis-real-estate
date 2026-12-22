@@ -9,6 +9,7 @@ return <main style={{maxWidth:760,margin:'auto',padding:'48px 24px',lineHeight:1
 <h2>Compare what you would keep</h2>
 <p>Write down two likely sale prices, one for a sale you manage and one for a listed sale. Use recent closed sales nearby with similar square footage, condition and lot size. Subtract your payoff, repairs, buyer credits, closing expenses and any agreed fees from each price.</p>
 <p>For example, an offer of $405,000 with a $9,000 buyer credit leaves $396,000 before other expenses. A $400,000 offer without that credit leaves $4,000 more if the other terms match.</p>
+<p><Link href="/move-tools#seller">Compare two offers after costs</Link> · <Link href="/move-tools#transfer">Plan a sale before a transfer</Link></p>
 <h2>What happens if your move comes first?</h2>
 <p>Decide who will handle showings, inspections and access for repairs after you leave. Add another month of carrying costs to your comparison and see whether that changes your choice.</p>
 <p><Link href="/listing-planner">Make a selling plan</Link> or <Link href="/contact-us?intent=seller">ask Becca for a comparison</Link>. Start with your neighborhood, approximate size and move date.</p>

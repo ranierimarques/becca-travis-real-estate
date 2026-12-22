@@ -2,7 +2,8 @@ import type { AppProps } from 'next/app'
 import dynamic from 'next/dynamic'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
-import { useState } from 'react'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
 import { Hydrate, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Analytics } from '@vercel/analytics/react'
 import { DevTools, Footer, Navbar } from '@/common'
@@ -50,6 +51,29 @@ const professionalIdentity = {
   },
 }
 
+function PlanningLinks(){
+  const router=useRouter()
+  const isPortugueseBuyerRoute = router.pathname.startsWith('/agenciamento')
+  const neighborhood=router.pathname.startsWith('/areas') || router.pathname.startsWith('/communities')
+  const west=router.asPath.split(/[?#]/)[0].endsWith('/madison') || router.asPath.includes('/village-of-providence')
+  return (
+        <nav aria-label={isPortugueseBuyerRoute?'Planejamento':'Move planning'} className="btPlanning">
+          {isPortugueseBuyerRoute ? <>
+            <Link href="/consult?lang=pt" lang="pt-BR">Agendar uma conversa</Link>
+            <Link href="/move-tools#glossary" lang="pt-BR">Glossário bilíngue</Link>
+          </> : <>
+            {neighborhood && <Link href={west?'/move-tools#compare':'/jetplex-and-redstone-relocation#explore'}>{west?'Research Park and Jetplex commutes':'Compare work destinations'}</Link>}
+            <Link href="/move-tools">Moving worksheets</Link>
+            <Link href="/market-brief">Market data</Link>
+            <Link href="/consult">Request a call</Link>
+            <Link href="/consult?intent=referral">Agent referrals</Link>
+            <Link href="/consult?intent=equity">Equity review</Link>
+            <Link href="/consult?intent=maintenance">Home reminders</Link>
+          </>}
+        </nav>
+  )
+}
+
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter()
   const [queryClient] = useState(() => new QueryClient())
@@ -60,6 +84,15 @@ function MyApp({ Component, pageProps }: AppProps) {
     router.pathname === '/areas' ||
     router.pathname === '/planning-tools' ||
     router.pathname === '/north-alabama-property-research'
+  useEffect(() => {
+    try {
+      if (!sessionStorage.getItem('btFirstSource')) {
+        const tag = new URLSearchParams(location.search).get('utm_source') || ''
+        const source = /^[a-z0-9_.-]{1,64}$/i.test(tag) ? tag : document.referrer ? new URL(document.referrer).hostname : 'direct'
+        sessionStorage.setItem('btFirstSource',source.toLowerCase())
+      }
+    } catch { /* Storage is optional. */ }
+  }, [])
   globalStyles()
 
   return (
@@ -81,7 +114,9 @@ function MyApp({ Component, pageProps }: AppProps) {
         {isPortugueseBuyerRoute ? <AgenciamentoHeader /> : <Navbar />}
         <span id="bt-start" tabIndex={-1} />
         <Component {...pageProps} />
-        {!isSellerRoute && !hasFocusedBuyerTools && <BuyerConcierge />}
+        <PlanningLinks />
+        <style>{'@media print{.btPlanning{display:none!important}}.btPlanning{display:flex;justify-content:center;gap:12px 24px;flex-wrap:wrap;background:#fff6ef;padding:24px;color:#632045}.btPlanning a{color:inherit;text-decoration:underline;padding:9px 0;line-height:1.5}'}</style>
+        {!isSellerRoute && !hasFocusedBuyerTools && !['/consult','/move-tools','/market-brief'].includes(router.pathname) && <BuyerConcierge />}
         <Analytics />
         {isPortugueseBuyerRoute ? <AgenciamentoFooter /> : <Footer />}
         {!isSellerRoute && process.env.NEXT_PUBLIC_AI_ASSISTANT_ENABLED === 'true' && (
