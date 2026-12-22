@@ -215,7 +215,7 @@ export function StateGuide({ guide, relatedGuides }: StateGuideProps) {
 <p><strong>Faça o trajeto em um dia de trabalho.</strong> Compare cada casa com o endereço onde você vai trabalhar, nos horários reais de chegada e saída. Se você vai trabalhar no Redstone Arsenal, confirme a entrada indicada e os requisitos de acesso antes de testar o percurso.</p>
 <p><strong>Separe os gastos mensais dos gastos da mudança.</strong> Para cada imóvel, anote financiamento, impostos, seguro, taxa de associação se houver e os prestadores de água, energia e esgoto. Deixe uma lista separada para inspeção, fechamento, mudança e eventual hospedagem. Peça estimativas para o imóvel que você está considerando.</p>
 <p><a href="https://maps.huntsvilleal.gov/propertydetail/">Mapa de Huntsville</a> · <a href="https://www.madisonal.gov/116/Map-Gallery">Mapas de Madison</a> · <a href="https://home.army.mil/redstone/about/Garrison/DES/physical-security/access-control">Acesso ao Arsenal</a></p>
-<a href="/agenciamento?estado=alabama&amp;regiao=Huntsville%20e%20norte%20do%20Alabama#planejador">Planejar minha mudança para o norte do Alabama</a></div></S.Container></S.Section>}
+<Link href="/agenciamento?estado=alabama&amp;regiao=Huntsville%20e%20norte%20do%20Alabama#planejador">Planejar minha mudança para o norte do Alabama</Link></div></S.Container></S.Section>}
         <S.Section id="regioes"  tone="blush">
           <S.Container>
             <S.SectionHeader>
