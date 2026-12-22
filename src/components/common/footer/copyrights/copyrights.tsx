@@ -21,16 +21,16 @@ export function Copyrights() {
       }}
     >
       <S.Logos>
-        <S.LogoLink href="/">
+        <S.LogoLink href="/" aria-label="Becca Travis home">
           <Svg.Logo />
         </S.LogoLink>
         <S.Divider vertical />
-        <S.ColdLink
+        <S.ColdLink aria-label="Coldwell Banker"
           href="https://www.coldwellbanker.com/"
           target="_blank"
           rel="noreferrer noopener"
         >
-          <Svg.ColdWellLogo />
+          <span aria-hidden="true"><Svg.ColdWellLogo /></span>
         </S.ColdLink>
       </S.Logos>
 
