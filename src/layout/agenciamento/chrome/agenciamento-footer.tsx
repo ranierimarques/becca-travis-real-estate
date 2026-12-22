@@ -16,6 +16,7 @@ export function AgenciamentoFooter() {
           </p>
           <p>
             <a
+              style={{color:"#ffffff",textDecoration:"underline"}}
               href="https://arec.alabama.gov/apps/LicenseSearch/Home/Details/131571"
               target="_blank"
               rel="noreferrer noopener"
