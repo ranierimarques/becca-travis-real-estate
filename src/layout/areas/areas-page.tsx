@@ -594,8 +594,7 @@ export default function AreasPage() {
             <S.Eyebrow>North Alabama</S.Eyebrow>
             <S.HeroTitle>Find the area that fits your life</S.HeroTitle>
             <S.HeroCopy>
-              Compare local settings, then narrow the search by commute, schools, taxes,
-              and the details that change from one address to the next.
+              Moving for Redstone Arsenal or Cummings Research Park? Compare two addresses at your usual travel time. Check the assigned school with the district, map a route to a park or greenway, and ask for recent sales of similar homes. A citywide average can hide a big difference between two streets.
             </S.HeroCopy>
             <S.HeroActions>
               <Button href="#neighborhoods" size="2">
