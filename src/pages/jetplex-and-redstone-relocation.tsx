@@ -101,10 +101,9 @@ export default function RelocationPage() {
             </p>
             <p>Independent real estate services. For relocation benefits, check with your employer or relocation coordinator before booking movers or signing a lease.</p>
             <div className="actions">
-              <a className="primary" href="#explore">
-                Explore your work area
-              </a>
-              <Link href="/contact-us?intent=relocation">Talk with Becca</Link>
+              <Link className="primary" href="/consult">Ask me to compare two addresses</Link>
+              <Link href="/move-tools#compare">Compare drives yourself</Link>
+              <a href="#explore">Explore your work area</a>
             </div>
           </div>
           <figure className="hero-photo">
@@ -237,6 +236,7 @@ export default function RelocationPage() {
       </section>
       <section className="content" style={{lineHeight:1.8}}>
 <h2>How to use a two-day house-hunting trip</h2>
+<p><Link href="/move-tools#tour">Print a tour itinerary</Link> · <Link href="/consult">Request a tour planning call</Link> · <Link href="/consult?intent=qa">Request a relocation Q&amp;A</Link></p>
 <p>Pick two areas and a few addresses before you book. Give each home the same checks so it’s easier to see what you’d be trading for a shorter commute, more space or a different monthly payment.</p>
 <p><strong>Before you arrive.</strong> Make a short list with the property address, your work entrance and the one thing you need to confirm at each home. Pull up the parcel first so you know which city or county offices to ask about permits and utilities.</p>
 <p><strong>Day one · Test the routine.</strong> Drive from the shortlist to work when you’d normally start or finish. Leave time for the route you’d use every day, including the assigned gate if you’ll be working on the Arsenal.</p>

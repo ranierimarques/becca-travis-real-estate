@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { NextPage } from 'next'
 import { MetaSEO } from '@/common'
 import { Hero } from '@/layout/contact-us/sections'
@@ -14,6 +15,7 @@ const Home: NextPage = () => {
       />
 
       <Hero />
+      <p style={{padding:28,textAlign:'center',background:'#fff5ef',color:'#572342',lineHeight:2}}><Link href="/consult?intent=callback">Request a callback</Link> · <Link href="/consult?lang=pt" lang="pt-BR">Prefiro falar em português</Link> · <Link href="/consult?intent=qa">Relocation Q&amp;A</Link></p>
     </main>
   )
 }
