@@ -12,7 +12,7 @@ export default function DropdownLanguage({ children }: Props) {
 
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger variant={children ? undefined : 1}>
+      <DropdownMenu.Trigger aria-label="Language" variant={children ? undefined : 1}>
         {children ? (
           children
         ) : (

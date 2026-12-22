@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { NextPage } from 'next'
 import { MetaSEO } from '@/common'
 import { Awards, Hero, History, WhiteGlove } from '@/layout/why-becca/sections'
@@ -15,6 +16,10 @@ const Home: NextPage = () => {
       />
 
       <Hero />
+      <section style={{maxWidth:800,padding:28,margin:'auto',lineHeight:1.8}}>
+<h2>How I work with you</h2><p>I’m Becca Travis, an Alabama Associate Broker with Coldwell Banker First. I work in English and Brazilian Portuguese and speak conversational Spanish.</p>
+<p>Buying? I start with your move date and monthly budget. We’ll compare routes and recent sales before we tour. If you’re selling, I’ll walk you through what each offer leaves you after credits and expenses.</p>
+<p><Link href="/jetplex-and-redstone-relocation">Plan a scouting trip</Link> · <Link href="/agenciamento/alabama" lang="pt-BR">Comprar no Alabama</Link> · <Link href="/listing-planner">Prepare to sell</Link> · <a href="https://arec.alabama.gov/apps/LicenseSearch/Home/Details/131571">Verify my license</a> · <a href="https://www.linkedin.com/in/beccatravis/">LinkedIn</a></p></section>
       <History />
       <Awards />
       <WhiteGlove />

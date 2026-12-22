@@ -506,7 +506,7 @@ export function SmartConcessionOptimizer() {
           </label>
         </div>
 
-        <aside className="result-panel" aria-live="polite">
+        <div className="result-panel" aria-live="polite">
           <p className="eyebrow">Scenario to review</p>
           <h3>
             {scenario.selected.length
@@ -574,7 +574,7 @@ export function SmartConcessionOptimizer() {
               Ask Becca to review it
             </Link>
           </div>
-        </aside>
+        </div>
       </div>
 
       <div className="source-strip">

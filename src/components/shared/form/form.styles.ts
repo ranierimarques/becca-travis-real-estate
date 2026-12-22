@@ -4,7 +4,7 @@ export const Form = styled('form', {
   width: '100%',
 })
 
-export const FormTitle = styled('h4', {
+export const FormTitle = styled('h2', {
   marginBottom: 24,
 
   fontWeight: '600',

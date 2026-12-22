@@ -205,7 +205,7 @@ export const SecondaryAction = styled('a', actionStyles, {
   background: 'rgba(255, 255, 255, 0.06)',
 })
 
-export const StateCard = styled('aside', {
+export const StateCard = styled('div', {
   position: 'relative',
   overflow: 'hidden',
   padding: '30px 28px',
@@ -426,7 +426,7 @@ export const RegionCard = styled('article', {
 
   '& span': {
     display: 'block',
-    color: '$tangerine8',
+    color: '$magenta6',
     fontSize: 12,
     fontWeight: 700,
     letterSpacing: '0.09em',
@@ -615,7 +615,7 @@ export const ProcessStep = styled('li', {
 
   '& > span': {
     display: 'block',
-    color: '$tangerine8',
+    color: '$magenta6',
     fontSize: 12,
     fontWeight: 700,
     letterSpacing: '0.1em',

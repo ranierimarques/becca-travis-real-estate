@@ -7,20 +7,20 @@ import * as Svg from './svgs'
 
 const badges = [
   {
-    icon: <Svg.Chip />,
+    icon: <Svg.Chip aria-hidden="true" />,
     description: 'Personal home search and sale planning',
   },
   {
-    icon: <Svg.Cup />,
+    icon: <Svg.Cup aria-hidden="true" />,
     description: 'Associate Broker · Alabama license 000126941-1',
     href: 'https://arec.alabama.gov/apps/LicenseSearch/Home/Details/131571',
   },
   {
-    icon: <Svg.Flag />,
+    icon: <Svg.Flag aria-hidden="true" />,
     description: 'English and Portuguese; conversational Spanish',
   },
   {
-    icon: <Svg.Rocket />,
+    icon: <Svg.Rocket aria-hidden="true" />,
     description: 'North Alabama buyer and seller guidance',
   },
 ]
@@ -68,8 +68,8 @@ export function Achievements() {
           Our goal is to exceed your expectations and deliver top-notch results in real
           estate. With a focus on achieving your goals and providing exceptional service,
           we take pride in our satisfied customers who trust us to get the job done.
-          <S.LineLeft />
-          <S.LineLeftSmall />
+          <S.LineLeft aria-hidden="true" />
+          <S.LineLeftSmall aria-hidden="true" />
         </S.Paragraph>
 
         <Box
@@ -118,14 +118,14 @@ export function Achievements() {
                     )}
                   </S.BadgeDescription>
                 </Flex>
-                {i !== badges.length - 1 && <Svg.Line />}
-                {i !== badges.length - 1 && <S.LineWithTriangle />}
+                {i !== badges.length - 1 && <Svg.Line aria-hidden="true" />}
+                {i !== badges.length - 1 && <S.LineWithTriangle aria-hidden="true" />}
               </S.Badge>
             )
           })}
 
-          <S.LineRight />
-          <S.LineRightSmall />
+          <li aria-hidden="true" style={{display:"contents"}}><S.LineRight aria-hidden="true" />
+          <S.LineRightSmall aria-hidden="true" /></li>
         </S.Badges>
       </Box>
     </Section>

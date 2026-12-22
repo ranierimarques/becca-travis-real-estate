@@ -61,6 +61,7 @@ export function BuyerPaths() {
               <Link href={path.href}>
                 {path.action} <span aria-hidden="true">→</span>
               </Link>
+            {path.href.startsWith('/agenciamento') && <Link href="/agenciamento/alabama#huntsville-madison" lang="pt-BR">Comparar Huntsville e Madison</Link>}
             </S.Card>
           ))}
         </S.Grid>

@@ -68,7 +68,7 @@ export function Hero() {
               Contact Becca Travis
             </Button>
             <S.KeepExploring onClick={scrollTo}>
-              <Svg.CircleArrow /> Keep exploring
+              <Svg.CircleArrow aria-hidden="true" /> Keep exploring
             </S.KeepExploring>
           </Flex>
         </Flex>

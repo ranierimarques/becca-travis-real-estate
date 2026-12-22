@@ -95,12 +95,12 @@ export const Trigger = styled(AccordionPrimitive.Trigger, {
   },
 
   '&[data-state="closed"]': {
-    color: '$gray5',
+    color: '$gray2',
     '& .strokeWhiteGlove001': {
-      stroke: '$gray5',
+      stroke: '$gray2',
     },
     '& .strokeWhiteGlove002': {
-      stroke: '$gray5',
+      stroke: '$gray2',
     },
   },
   '&[data-state="open"]': {

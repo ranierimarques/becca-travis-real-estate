@@ -96,7 +96,7 @@ export const KeepExploring = styled('button', {
   lineHeight: '24px',
   color: '$magenta6',
 
-  opacity: '60%',
+  opacity: '100%',
 
   backgroundColor: 'transparent',
 

@@ -156,7 +156,7 @@ export const TextAnchor = styled('a', {
   },
 })
 
-export const PrivacyNote = styled('aside', {
+export const PrivacyNote = styled('div', {
   position: 'absolute',
   right: 20,
   bottom: 20,
@@ -252,7 +252,7 @@ export const ProgressNumber = styled('span', {
   justifyContent: 'center',
   width: 28,
   height: 28,
-  color: '$gray4',
+  color: '$gray3',
   background: '$offWhite2',
   border: '1px solid $grayW7',
   borderRadius: 999,
@@ -383,7 +383,7 @@ export const Field = styled('label', {
 })
 
 export const Hint = styled('small', {
-  color: '$gray4',
+  color: '$gray3',
   fontSize: 11,
   fontWeight: 450,
   lineHeight: 1.45,
@@ -440,7 +440,7 @@ export const FieldWarning = styled('span', {
   lineHeight: 1.45,
 })
 
-export const DraftColumn = styled('aside', {
+export const DraftColumn = styled('div', {
   position: 'sticky',
   top: 22,
 
@@ -521,7 +521,7 @@ export const EmptyState = styled('div', {
   alignItems: 'center',
   justifyContent: 'center',
   gap: 16,
-  color: '$gray4',
+  color: '$gray3',
   textAlign: 'center',
 
   '& svg': { width: 31, height: 31, color: '$grayW6' },
@@ -596,7 +596,7 @@ export const Verification = styled('div', {
   borderTop: softBorder,
 
   '& h3': { color: '$magenta6', fontSize: 17, fontWeight: 600 },
-  '& p': { marginTop: 6, color: '$gray4', fontSize: 12, lineHeight: 1.5 },
+  '& p': { marginTop: 6, color: '$gray3', fontSize: 12, lineHeight: 1.5 },
   '& ul': { display: 'grid', gap: 9, marginTop: 14 },
   '& li': {
     position: 'relative',
@@ -737,7 +737,7 @@ export const PreparationRow = styled('div', {
     accentColor: '$magenta1',
   },
   '& h3': { color: '$magenta6', fontSize: 16, fontWeight: 650, lineHeight: 1.35 },
-  '& p': { marginTop: 4, color: '$gray4', fontSize: 12, lineHeight: 1.5 },
+  '& p': { marginTop: 4, color: '$gray3', fontSize: 12, lineHeight: 1.5 },
 
   '@bp3': { gridTemplateColumns: '28px 1fr', '& textarea': { gridColumn: '2' } },
 })
@@ -769,7 +769,7 @@ export const FooterUtility = styled('div', {
   paddingTop: 24,
   borderTop: softBorder,
 
-  '& p': { color: '$gray4', fontSize: 12, lineHeight: 1.6 },
+  '& p': { color: '$gray3', fontSize: 12, lineHeight: 1.6 },
   '@bp3': { gridTemplateColumns: '1fr', alignItems: 'start', gap: 18 },
 })
 

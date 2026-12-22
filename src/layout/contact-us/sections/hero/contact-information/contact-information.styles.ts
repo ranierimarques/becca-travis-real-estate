@@ -47,7 +47,7 @@ export const Svg = styled(BackgroundSvg, {
   },
 })
 
-export const Title = styled('h4', {
+export const Title = styled('h2', {
   marginBottom: 8,
 
   fontWeight: '600',
@@ -94,7 +94,7 @@ export const Contact = styled('div', {
   gap: 16,
 })
 
-export const ContactTitle = styled('h4', {
+export const ContactTitle = styled('h2', {
   fontWeight: '500',
   fontSize: '12px',
   lineHeight: '18px',
@@ -105,7 +105,7 @@ export const ContactInfo = styled('span', {
   fontWeight: '400',
   fontSize: '14px',
   lineHeight: '18px',
-  color: '$gray4',
+  color: '$gray3',
 })
 
 export const SvgBackground = styled('div', {

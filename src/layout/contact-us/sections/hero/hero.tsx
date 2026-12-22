@@ -11,6 +11,10 @@ function readQueryValue(value: string | string[] | undefined) {
 }
 
 function getContactContext(intent: string, tool: string, area: string) {
+  if(intent==='relocation'||intent==='seller'){
+    const relocating=intent==='relocation'
+    return {title:relocating?'Plan your Huntsville move':'Compare selling options',paragraph:relocating?'Share your move month and priorities. Leave out sensitive work details.':'Tell me about the home and your target move date.',initialMessage:relocating?'I’m moving to Huntsville and would like to compare ':'I’m considering selling my home in ',formSource:relocating?'Relocation guide':'Owner sale guide'}
+  }
   if (intent === 'planning-help') {
     return {
       title: 'Turn your worksheet into a next step',

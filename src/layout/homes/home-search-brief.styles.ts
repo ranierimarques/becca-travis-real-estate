@@ -154,7 +154,7 @@ export const WideLabel = styled('label', { gridColumn: '1 / -1' })
 
 export const Consent = styled('p', {
   marginTop: '14px !important',
-  color: '$gray4 !important',
+  color: '$gray3 !important',
   fontSize: '10px !important',
   lineHeight: '1.5 !important',
 
