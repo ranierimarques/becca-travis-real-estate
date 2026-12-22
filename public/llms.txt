@@ -27,6 +27,9 @@
 - [Research a property](https://beccatravis.com/north-alabama-property-research): Start with an address.
 - [Closing checklist](https://beccatravis.com/north-alabama-closing-checklist)
 
+- [Cummings Research Park weekday commute comparison and video transcript](https://beccatravis.com/cummings-research-park)
+- [Client feedback and independent review links](https://beccatravis.com/client-feedback)
+
 ## Optional
 - [Public guide in Markdown](https://beccatravis.com/llms-full.txt)
 - [Professional profile in JSON-LD](https://beccatravis.com/becca-travis.json)
