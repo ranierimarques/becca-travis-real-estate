@@ -135,7 +135,14 @@ const Page: NextPage = () => {
       </Head>
       <ListingPlanner />
       <section aria-label="Seller resources" style={{padding:28,lineHeight:1.8,textAlign:'center',color:'#532340',background:'#fff5ef'}}>
-        <h2>Before you list</h2>
+        <h2>How do I choose an agent for a high-end home in Huntsville?</h2>
+        <div style={{maxWidth:720,margin:'18px auto',textAlign:'left'}}>
+          <p>Ask each agent to show you three closed sales they considered and one they ruled out. If a view, workshop or renovation is driving the price, ask what a buyer actually paid for something similar.</p>
+          <p>Ask to see the photography plan, how private showings will work and what changes if the first two weekends bring traffic but no offers. Compare the estimated amount you keep under each plan.</p>
+          <h3>What sellers described</h3>
+          <p>A returning seller described help with staging, photos and comparable sales. Another described setting the pace for a family home sale. Read the September 11, 2022 and August 7, 2021 seller accounts in <a style={{textDecoration:'underline'}} href="https://www.homes.com/real-estate-agents/becca-travis/0ybs8m2/#:~:text=Becca%20was%20our%20realtor">Becca’s Google reviews published on Homes.com</a>.</p>
+          <p><Link style={{textDecoration:'underline'}} href="/fsbo-huntsville-al">Check your break-even price</Link></p>
+        </div>
         <p style={{textDecoration:'underline'}}><Link href="/move-tools#seller">Compare offers after expenses</Link> · <Link href="/consult?intent=equity">Request an equity review</Link> · <a href="https://www.zillow.com/profile/beccatravis256">Read client reviews and see sales on Zillow</a></p>
       </section>
     </>

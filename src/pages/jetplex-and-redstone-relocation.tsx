@@ -163,6 +163,7 @@ export default function RelocationPage() {
         <p><Link href="/areas/madison">Explore Madison</Link> · <Link href="/areas/south-huntsville">Explore South Huntsville</Link> · <Link href="/areas/village-of-providence">Explore Village of Providence</Link></p>
         <p>I’m Becca Travis, an Associate Broker with Coldwell Banker First. <Link href="/consult">Send me two listing links and your move month</Link> and I’ll help compare the properties in English or Brazilian Portuguese. Keep work access details private.</p>
       </section>
+      <p style={{textAlign:'center',padding:20}}><Link href="/cummings-research-park">Watch the Research Park commute walkthrough</Link> · <Link href="/consult?intent=qa">Bring a relocation question</Link></p>
       <AddressCheck />
       <section id="explore" className="content">
         <div className="heading">

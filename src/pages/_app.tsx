@@ -7,6 +7,7 @@ import { Eyebrow as LegacyLabel5 } from '../layout/homes/home-search-brief.style
 import { Eyebrow as LegacyLabel6 } from '../layout/index/sections/buyer-paths/buyer-paths.styles'
 import { Eyebrow as LegacyLabel7 } from '../resources/community-guides/madison.styles'
 import { Eyebrow as LegacyLabel8 } from '../resources/community-guides/styles'
+import { Hat as LegacyHat } from '../components/shared/hat/hat.styles'
 import type { AppProps } from 'next/app'
 import dynamic from 'next/dynamic'
 import Head from 'next/head'
@@ -60,7 +61,7 @@ const professionalIdentity = {
   },
 }
 
-const legacyLabels = [LegacyLabel0.selector,LegacyLabel1.selector,LegacyLabel2.selector,LegacyLabel3.selector,LegacyLabel4.selector,LegacyLabel5.selector,LegacyLabel6.selector,LegacyLabel7.selector,LegacyLabel8.selector,'.eyebrow','.kicker','.overline'].join(',')
+const legacyLabels = [LegacyHat.selector,LegacyLabel0.selector,LegacyLabel1.selector,LegacyLabel2.selector,LegacyLabel3.selector,LegacyLabel4.selector,LegacyLabel5.selector,LegacyLabel6.selector,LegacyLabel7.selector,LegacyLabel8.selector,'.eyebrow','.kicker','.overline'].join(',')
 function PlanningLinks(){
   const router=useRouter()
   const isPortugueseBuyerRoute = router.pathname.startsWith('/agenciamento')
@@ -75,6 +76,8 @@ function PlanningLinks(){
             {neighborhood && <Link href={west?'/move-tools#compare':'/jetplex-and-redstone-relocation#explore'}>{west?'Research Park and Jetplex commutes':'Compare work destinations'}</Link>}
             <Link href="/move-tools">Moving worksheets</Link>
             <Link href="/market-brief">Market data</Link>
+            <Link href="/cummings-research-park">Research Park moves</Link>
+            <Link href="/client-feedback">Client feedback</Link>
             <Link href="/consult">Request a call</Link>
             <Link href="/consult?intent=referral">Agent referrals</Link>
             <Link href="/consult?intent=equity">Equity review</Link>
@@ -100,6 +103,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         const tag = new URLSearchParams(location.search).get('utm_source') || ''
         const source = /^[a-z0-9_.-]{1,64}$/i.test(tag) ? tag : document.referrer ? new URL(document.referrer).hostname : 'direct'
         sessionStorage.setItem('btFirstSource',source.toLowerCase())
+        if (new URLSearchParams(location.search).get('utm_campaign') === 'business_profile') sessionStorage.setItem('btProfile','google_business_profile')
       }
     } catch { /* Storage is optional. */ }
   }, [])
