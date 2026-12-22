@@ -9,11 +9,18 @@ const fullURL = `${url ? 'https://' + url : 'http://localhost:3000'}`
 module.exports = {
   siteUrl: fullURL,
   generateRobotsTxt: true,
-  exclude: ['/homes', '/follow-up-copyboard'],
+  exclude: ['/follow-up-copyboard'],
   generateIndexSitemap: false,
   robotsTxtOptions: {
     policies: [
       { userAgent: 'OAI-SearchBot', allow: '/' },
+      { userAgent: 'Claude-SearchBot', allow: '/' },
+      { userAgent: 'Claude-User', allow: '/' },
+      { userAgent: 'PerplexityBot', allow: '/' },
+      { userAgent: 'Perplexity-User', allow: '/' },
+      { userAgent: 'ChatGPT-User', allow: '/' },
+      { userAgent: 'Bingbot', allow: '/' },
+      { userAgent: 'GPTBot', allow: '/' },
       { userAgent: '*', allow: '/' },
     ],
   },
