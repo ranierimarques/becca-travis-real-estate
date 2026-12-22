@@ -45,6 +45,6 @@ export const DisabledLink = styled('div', {
 
   padding: '6px 8px',
 
-  opacity: 0.33,
+  opacity: 1,
   userSelect: 'none',
 })

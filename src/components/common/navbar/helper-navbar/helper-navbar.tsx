@@ -30,7 +30,7 @@ export function HelperNavbar() {
         },
       }}
     >
-      <S.Nav>
+      <S.Nav aria-label="Language and quick links">
         <DropdownLanguage />
 
         <S.OptionsList>
