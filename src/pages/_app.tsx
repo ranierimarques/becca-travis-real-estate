@@ -87,6 +87,23 @@ function PlanningLinks(){
   )
 }
 
+// Keep page counts free of query strings, hashes, addresses and unknown paths.
+const measuredPages = new Set([
+  '/', '/why-becca', '/jetplex-and-redstone-relocation', '/cummings-research-park',
+  '/fsbo-huntsville-al', '/listing-planner', '/move-tools', '/market-brief',
+  '/areas', '/sell-with-us', '/consult', '/client-feedback', '/contact-us',
+  '/agenciamento', '/blog', '/homes', '/planning-tools', '/free-property-evaluation'
+])
+function publicPageView(event: {type:'pageview';url:string}) {
+  try {
+    const url = new URL(event.url, window.location.origin)
+    if (url.origin !== window.location.origin || !measuredPages.has(url.pathname)) return null
+    return {type:event.type,url:url.origin + url.pathname}
+  } catch {
+    return null
+  }
+}
+
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter()
   const [queryClient] = useState(() => new QueryClient())
@@ -135,7 +152,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         <PlanningLinks />
         <style>{'@media print{.btPlanning{display:none!important}}.btPlanning{display:flex;justify-content:center;gap:12px 24px;flex-wrap:wrap;background:#fff6ef;padding:24px;color:#632045}.btPlanning a{color:inherit;text-decoration:underline;padding:9px 0;line-height:1.5}'}</style>
         {!isSellerRoute && !hasFocusedBuyerTools && !['/consult','/move-tools','/market-brief'].includes(router.pathname) && <BuyerConcierge />}
-        <Analytics />
+        <Analytics beforeSend={publicPageView} />
         {isPortugueseBuyerRoute ? <AgenciamentoFooter /> : <Footer />}
         {!isSellerRoute && process.env.NEXT_PUBLIC_AI_ASSISTANT_ENABLED === 'true' && (
           <AiAssistant />
