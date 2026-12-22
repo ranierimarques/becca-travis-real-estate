@@ -4,6 +4,12 @@ import { FormEvent, useEffect, useRef, useState } from 'react'
 import { MetaSEO } from '@/common'
 
 const options = {
+  story: [
+    'Share your experience',
+    'Conte sua experiência',
+    'Only share your own words. Leave out names, addresses, dates, prices and work details. I’ll email a draft for your approval before publication.',
+    'Conte apenas a sua experiência. Omita nomes, endereços, datas, preços e dados de trabalho. Enviarei o texto por e-mail para aprovação antes de publicar.',
+  ],
   consult: [
     'Plan a 15-minute call',
     'Agendar uma conversa de 15 minutos',
@@ -99,6 +105,7 @@ function source() {
   try {
     const host = document.referrer ? new URL(document.referrer).hostname : ''
     const origin =
+      sessionStorage.getItem('btProfile') ||
       sessionStorage.getItem('btFirstSource') ||
       new URLSearchParams(location.search).get('utm_source') ||
       (host === location.hostname ? 'internal' : host) ||
@@ -152,7 +159,7 @@ function Slot({ pt, t }: { pt: boolean; t: Translate }) {
 function Reply({ intent, t }: { intent: Intent; t: Translate }) {
   const callback = intent === 'callback'
   const [phone, setPhone] = useState(callback)
-  const emailOnly = ['move', 'maintenance', 'referral'].includes(intent)
+  const emailOnly = ['move', 'maintenance', 'referral', 'story'].includes(intent)
   return (
     <>
       {!emailOnly && (
@@ -234,6 +241,11 @@ async function send(data: FormData, intent: Intent, pt: boolean, id: string) {
       first_source: source(),
       intent,
       language,
+      reply_language: pt ? 'pt-BR' : 'en-US',
+      reply_instruction: pt ? 'Responder em português do Brasil.' : 'Reply in English.',
+      ...(intent === 'story'
+        ? { publication_permission: 'Pending separate approval' }
+        : {}),
       time_zone: zone,
       consented_at: new Date().toISOString(),
       consent_version: 'consult-v1',
@@ -323,7 +335,50 @@ function Request({ intent, pt, t }: { intent: Intent; pt: boolean; t: Translate 
       <fieldset disabled={busy}>
         <legend>{t('Your request', 'Seu pedido')}</legend>
         {slot && <Slot pt={pt} t={t} />}
-        {(slot || intent === 'move') && (
+        {intent === 'story' && (
+          <label>
+            {t('Your experience', 'Sua experiência')}
+            <textarea
+              name="experience"
+              maxLength={900}
+              rows={6}
+              required
+              style={{
+                width: '100%',
+                padding: 10,
+                border: '1px solid #856472',
+                display: 'block',
+              }}
+            />
+          </label>
+        )}
+        {intent === 'move' && (
+          <label>
+            {t('Move date', 'Data da mudança')}
+            <input
+              name="move_date"
+              type="date"
+              min={new Intl.DateTimeFormat('sv-SE', { timeZone: zone }).format(
+                new Date()
+              )}
+              required
+            />
+          </label>
+        )}
+        {intent === 'maintenance' && (
+          <label>
+            {t('Closing date', 'Data de fechamento')}
+            <input
+              name="closing_date"
+              type="date"
+              max={new Intl.DateTimeFormat('sv-SE', { timeZone: zone }).format(
+                new Date()
+              )}
+              required
+            />
+          </label>
+        )}
+        {slot && (
           <label>
             {t('Move month', 'Mês da mudança')}
             {slot && t(' (optional)', ' (opcional)')}
@@ -407,6 +462,17 @@ export default function Consultation() {
           >
             {pt ? 'Switch to English' : 'Atendimento em português'}
           </Link>
+          {intent === 'qa' && (
+            <section>
+              <h2>{t('What should I bring?', 'O que devo preparar?')}</h2>
+              <p>
+                {t(
+                  'Bring a move month, two public listings and one decision. We can use five minutes for the commute, five for housing costs and five to plan your first tour. No employer sponsorship or workplace information is needed.',
+                  'Separe o mês da mudança, dois anúncios e uma dúvida. Podemos dedicar cinco minutos ao trajeto, cinco aos custos e cinco à primeira visita. Não é necessário identificar seu empregador.'
+                )}
+              </p>
+            </section>
+          )}
         </div>
         <Request key={intent + String(pt)} intent={intent} pt={pt} t={t} />
         <nav aria-label={t('Other requests', 'Outros pedidos')}>
@@ -425,7 +491,7 @@ export default function Consultation() {
 .btConsult h1{font-size:clamp(2rem,4.5vw,3.7rem);line-height:1.14;margin:18px 0}
 .btConsult p{margin:12px 0}
 .btPanel{display:grid;grid-template-columns:1fr 1fr;max-width:1080px;gap:clamp(24px,5vw,76px);margin:auto;align-items:start}
-.btPanel>*{min-width:0}
+.btPanel :is(form,div,section,nav){min-width:0}
 .btPanel form,.btPanel section{padding:clamp(18px,3vw,36px);background:white;box-shadow:0 8px 38px #55234010;border-radius:18px;border-top:5px solid #9a3b68}
 .btPanel fieldset{padding:0;min-width:0;border:none}
 .btPanel legend{font-size:1.3rem;font-weight:700;padding:0}

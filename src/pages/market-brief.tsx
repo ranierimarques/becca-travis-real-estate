@@ -61,6 +61,15 @@ export default function MarketBrief() {
           County section only. The wider ValleyMLS region recorded a different median of
           $315,000.
         </p>
+        <section>
+          <h2>What can one closed sale tell you?</h2>
+          <p>Here are three detached house transactions from my public sales history. Each is one observation. The dates, size and locations differ, so these homes cannot establish what your home is worth.</p>
+          <table><caption>North Alabama houses · one sale per row</caption><thead><tr><th scope="col">City and closing</th><th scope="col">Size</th><th scope="col">Sale price</th></tr></thead>
+          <tbody><tr><th scope="row">Huntsville, July 8, 2026</th><td>4,795 sq ft</td><td>$727,000</td></tr>
+          <tr><th scope="row">Harvest, Oct 24, 2025</th><td>2,160 sq ft</td><td>$400,000</td></tr>
+          <tr><th scope="row">Madison, May 26, 2025</th><td>2,295 sq ft</td><td>$415,000</td></tr></tbody></table>
+          <p><a href="https://www.homes.com/real-estate-agents/becca-travis/0ybs8m2/">Homes.com transaction history</a>, checked December 22, 2026. <Link href="/contact-us?intent=seller">Request sales matched to your home</Link> for a closer comparison.</p>
+        </section>
         <section id="property-types">
           <h2>How does property type change the comparison?</h2>
           <p>
