@@ -11,6 +11,114 @@ export interface FaqItem {
 }
 
 export const huntsvilleFaq: FaqItem[] = [
+  {
+    "question": "Why has a Huntsville house been listed for 90 days? Is something wrong?",
+    "answer": "Start with the listing history. Was the house available for the full 90 days, or did it go under contract and come back? Ask what changed, which repairs were documented and whether the seller adjusted the price. Compare recent sales with similar condition and location before deciding what to offer. Time on the market alone cannot tell you why a sale fell through.",
+    "sources": [
+      {
+        "label": "Check local market context",
+        "url": "/market-brief"
+      }
+    ],
+    "topics": [
+      "days",
+      "on",
+      "market",
+      "stale",
+      "listing",
+      "price",
+      "reduction"
+    ]
+  },
+  {
+    "question": "My Huntsville home has showings but no offers. Should I lower the price?",
+    "answer": "Ask your agent for three numbers from the same two weeks. How many visits did you have, how many buyers returned, and how many competing homes went under contract? If buyers repeatedly mention the same repair, get an estimate. Compare fixing it with offering a credit or changing the price. If there were hardly any visits, check showing access, the first photo and which competing homes appear at your price first.",
+    "sources": [
+      {
+        "label": "Review the seller preparation checklist",
+        "url": "/listing-planner"
+      }
+    ],
+    "topics": [
+      "seller",
+      "showings",
+      "no",
+      "offers",
+      "price",
+      "cut"
+    ]
+  },
+  {
+    "question": "How much more would an agent need to sell my home for to beat my FSBO plan?",
+    "answer": "Suppose you expect $400,000 on your own and $4,000 in selling costs. That leaves $396,000 before costs common to both options. If listing would cost $14,000 in total, a $410,000 sale ties your result. Ask for a written breakdown and recalculate any percentage fees at the new price. These numbers are examples. Try your own figures below.",
+    "sources": [
+      {
+        "label": "Calculate your break-even sale price",
+        "url": "/fsbo-huntsville-al"
+      }
+    ],
+    "topics": [
+      "seller",
+      "by",
+      "owner",
+      "net",
+      "proceeds",
+      "listing"
+    ]
+  },
+  {
+    "question": "Can I check a new build in Madison or Huntsville before the drywall goes up?",
+    "answer": "Ask the builder in writing before signing. Can your own inspector visit before drywall, before closing and after repairs? Who gives notice, and how many days will you have to arrange each visit? For the final walkthrough, bring your repair list and ask who will confirm each fix. Take photos only with permission and keep the builder’s written responses.",
+    "sources": [
+      {
+        "label": "Plan inspection and closing tasks",
+        "url": "/north-alabama-closing-checklist"
+      }
+    ],
+    "topics": [
+      "pre-drywall",
+      "inspection",
+      "blue",
+      "tape",
+      "builder",
+      "walkthrough"
+    ]
+  },
+  {
+    "question": "I work at Redstone Arsenal and my partner works at Cummings Research Park. Which home saves us time?",
+    "answer": "Compare the whole week. Say one house saves you 12 minutes each way on five workdays but adds 15 minutes each way to your partner’s two office days. You save 120 minutes and your partner adds 60. That house saves one hour a week together. Check whether either trip still conflicts with pickup or an early shift. Use your own weekday times and keep gate and workplace details private.",
+    "sources": [
+      {
+        "label": "Compare two work destinations",
+        "url": "/move-tools#compare"
+      }
+    ],
+    "topics": [
+      "relocation",
+      "commute",
+      "FBI",
+      "DoD",
+      "two",
+      "jobs"
+    ]
+  },
+  {
+    "question": "I am buying from out of state. What should I ask to see on a live video tour?",
+    "answer": "Ask for one continuous walk from the parking spot to the front door, then through the rooms you use most. Ask the person filming to pause so you can hear traffic, show the view from a seated position and describe steps and thresholds aloud. Request a written or spoken summary if you prefer. Plan an independent inspection for issues a video cannot resolve.",
+    "sources": [
+      {
+        "label": "Plan a two-day visit",
+        "url": "/jetplex-and-redstone-relocation"
+      }
+    ],
+    "topics": [
+      "remote",
+      "relocation",
+      "virtual",
+      "tours",
+      "accessibility"
+    ]
+  },
 {"question": "How close is a home to the FBI campus at Redstone Arsenal?", "answer": "A distance to the installation boundary can be misleading. Compare the route to your authorized entrance at your usual travel time, then allow for entry and the drive inside. You can keep your work destination private.", "sources": [{"label": "FBI at Redstone", "url": "https://www.fbi.gov/about/huntsville"}], "topics": ["relocation", "Huntsville"]},
 {"question": "How do I get preapproved before moving to Huntsville?", "answer": "Ask lenders which income records they need for your new position and how they handle a future start date. Share documents through the lender\u2019s secure portal. Compare quotes using the same loan amount and down payment.", "sources": [{"label": "Compare loan offers", "url": "/mortgage-offer-comparison"}], "topics": ["relocation", "Huntsville"]},
 {"question": "What should I budget for closing costs?", "answer": "Ask for a Loan Estimate for your price and loan type. Compare total closing costs and estimated cash to close separately. For example, a $9,000 closing cost estimate on a $300,000 home equals 3%. That example is not a local average.", "sources": [{"label": "Compare lender estimates", "url": "/mortgage-offer-comparison"}], "topics": ["relocation", "Huntsville"]},
