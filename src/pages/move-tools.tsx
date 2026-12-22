@@ -277,7 +277,6 @@ export default function MoveTools() {
         alt="Living room with fireplace"
       />
       <div className="intro">
-        <strong>HUNTSVILLE · MADISON · NORTH ALABAMA</strong>
         <h1>Which home fits your workday?</h1>
         <p>
           Send me two listing links and your move month. I’ll help compare travel, monthly

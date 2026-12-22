@@ -105,7 +105,6 @@ export default function NorthAlabamaClosingChecklistPage() {
       <header className="hero">
         <div className="hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">North Alabama closing guide</p>
             <h1>From accepted offer to settled in.</h1>
             <p>
               Keep lender questions, the walk-through, utilities, and your first property
@@ -185,7 +184,6 @@ export default function NorthAlabamaClosingChecklistPage() {
 
       <section id="local-utilities" className="section local-section">
         <div className="section-heading left-heading">
-          <p className="eyebrow">A useful North Alabama detail</p>
           <h2>Confirm utility providers by address.</h2>
           <p>
             A community name or postal city does not identify every utility provider. The
@@ -211,7 +209,6 @@ export default function NorthAlabamaClosingChecklistPage() {
 
       <section id="property-taxes" className="section tax-section">
         <div>
-          <p className="eyebrow">After you take ownership</p>
           <h2>Put the county tax record on your calendar.</h2>
           <p>
             Alabama property taxes are due October 1 and are delinquent after December 31.
@@ -233,7 +230,6 @@ export default function NorthAlabamaClosingChecklistPage() {
 
       <section className="closing-next">
         <div>
-          <p className="eyebrow">Keep planning with local details</p>
           <h2>Make your next question easier to answer.</h2>
           <p>
             Use Becca’s free tools to compare written loan offers or research an address

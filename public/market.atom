@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+<title>Huntsville and Madison County market briefs</title>
+<id>https://beccatravis.com/market.atom</id>
+<link rel="self" href="https://beccatravis.com/market.atom"/>
+<link href="https://beccatravis.com/market-brief"/>
+<updated>2026-12-21T22:40:00-05:00</updated>
+<author><name>Becca Travis</name><uri>https://beccatravis.com/why-becca</uri></author>
+<entry><title>Huntsville and Madison County housing in November 2026</title>
+<id>https://beccatravis.com/market-brief#2026-11</id>
+<link href="https://beccatravis.com/market-brief"/>
+<updated>2026-12-21T22:40:00-05:00</updated>
+<summary>478 sales and a median sale price of $345,000. Includes a separate October comparison by property type.</summary></entry>
+</feed>

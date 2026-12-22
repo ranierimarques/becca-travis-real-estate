@@ -44,7 +44,6 @@ export default function HandoutPage() {
       <article className="sheet" aria-label="Printable North Alabama buyer guide">
         <header className="sheet-header">
           <div>
-            <p className="kicker">BECCA TRAVIS · NORTH ALABAMA REAL ESTATE</p>
             <h1>Five questions to ask before you fall in love with a home.</h1>
             <p className="intro">
               A little homework now can make your next move feel a lot clearer.

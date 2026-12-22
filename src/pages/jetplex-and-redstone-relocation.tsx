@@ -77,6 +77,45 @@ const destinations = [
   },
 ]
 
+const commonQuestions = [
+  ['Does a Madison mailing address confirm my school zone?', 'No. Check the parcel jurisdiction and ask the district to verify the exact address for the year you plan to enroll.'],
+  ['Can I use the nearest Redstone gate to estimate my commute?', 'Confirm which entrance you may use, the hours for your travel direction and any temporary changes. Compare both trips at your usual travel times.'],
+  ['How do I compare the monthly cost of two homes?', 'Start with principal and interest from each loan estimate. Add monthly property tax, insurance, mortgage insurance if applicable and association dues. Exclude amounts already counted elsewhere.']
+]
+function AddressCheck() {
+  return <section className="addressCheck" id="two-homes">
+    <h2>How do the two homes compare?</h2>
+    <p>Use A and B for the homes on your shortlist. Keep work and access details private. Entries stay on this page and clear when you reload.</p>
+    <div className="homes">{['A','B'].map(id=><fieldset key={id}>
+      <legend>Home {id}</legend>
+      {['Round trip in minutes','Tax district','School zone and year','Monthly association dues','Monthly payment including taxes and insurance'].map(label=>
+      <label key={label}>{label}<input autoComplete="off" maxLength={90} /></label>)}
+    </fieldset>)}</div>
+    <p><Link href="/move-tools#compare">Calculate the commute difference</Link> · <Link href="/mortgage-offer-comparison">Compare loan offers</Link> · <Link href="/consult">Request a two-home review</Link></p>
+    <h3>Which route should I test?</h3>
+    <table><caption>Redstone trip checks · December 21, 2026</caption>
+      <thead><tr><th scope="col">Trip</th><th scope="col">What to check</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First visit</th><td>Check with your sponsor. The Army directs visitors to the Visitor Control Center at Gate 9 on Rideout Road. Confirm processing hours separately.</td></tr>
+        <tr><th scope="row">Regular commute</th><td>Compare the trip to your authorized entrance at the start and end of the workday. Check both inbound and outbound hours.</td></tr>
+        <tr><th scope="row">Night or holiday</th><td>Check the current schedule before driving. A weekday route may be closed when you return.</td></tr>
+      </tbody>
+    </table>
+    <p><a href="https://home.army.mil/redstone/about/visitor-information">Army visitor instructions</a> · <a href="https://home.army.mil/redstone/about/Garrison/DES/physical-security/access-control">Gate hours and access</a></p>
+    {commonQuestions.map(([question,answer])=><div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
+    <p><a href="https://www.madisoncountyal.gov/departments/tax-assessor/estimate-taxes">Madison County tax estimator</a> · <Link href="/move-tools#schools">School lookup by district</Link></p>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:commonQuestions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))})}}/>
+    <style jsx>{`
+      .addressCheck{margin:auto;padding:28px 24px;max-width:1024px;color:#392331;background:#fff;line-height:1.65}
+      h2,h3,legend{color:#622142;font-weight:600;line-height:1.25}h2{font-size:clamp(26px,4vw,38px)}h3{margin-top:24px;font-size:22px}
+      p{margin:16px 0}.homes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}fieldset{min-width:0;padding:16px;border:1px solid #94637b;border-radius:12px}
+      legend{font-size:21px;padding:4px 8px}label{display:block;margin-bottom:12px}input{display:block;width:100%;border:1px solid #846073;border-radius:5px;background:white;color:#32212d;padding:10px;font-size:16px}
+      table{border-collapse:collapse;width:100%;text-align:left}caption{text-align:left;margin:12px 0}th,td{border:1px solid #c7aaba;padding:10px;vertical-align:top}th{background:#fff5ef}
+      @media(max-width:640px){.homes{grid-template-columns:1fr}}
+    `}</style>
+  </section>
+}
+
 export default function RelocationPage() {
   const [selected, setSelected] = useState(0)
   const destination = destinations[selected]
@@ -94,7 +133,6 @@ export default function RelocationPage() {
       <header className="hero">
         <div className="hero-inner">
           <div>
-            <p className="eyebrow">North Alabama relocation</p>
             <h1>Moving to Huntsville for Redstone Arsenal or Research Park?</h1>
             <p className="intro">
               Relocating for the FBI, DoD, NASA Marshall, Jetplex or Cummings Research Park? Tell me your move date, budget and ideal drive time. I can help you narrow the search without needing your building, badge details or work schedule.
@@ -102,7 +140,7 @@ export default function RelocationPage() {
             <p>Independent real estate services. For relocation benefits, check with your employer or relocation coordinator before booking movers or signing a lease.</p>
             <div className="actions">
               <Link className="primary" href="/consult">Ask me to compare two addresses</Link>
-              <Link href="/move-tools#compare">Compare drives yourself</Link>
+              <a href="#two-homes">Compare two homes here</a>
               <a href="#explore">Explore your work area</a>
             </div>
           </div>
@@ -125,9 +163,9 @@ export default function RelocationPage() {
         <p><Link href="/areas/madison">Explore Madison</Link> · <Link href="/areas/south-huntsville">Explore South Huntsville</Link> · <Link href="/areas/village-of-providence">Explore Village of Providence</Link></p>
         <p>I’m Becca Travis, an Associate Broker with Coldwell Banker First. <Link href="/contact-us?intent=relocation">Send me two listing links and your move month</Link> and I’ll help compare the properties in English or Brazilian Portuguese. Keep work access details private.</p>
       </section>
+      <AddressCheck />
       <section id="explore" className="content">
         <div className="heading">
-          <p className="eyebrow">Start with your destination</p>
           <h2>Where will you work?</h2>
           <p>
             Select a location for a practical place to begin. Then compare actual
@@ -148,7 +186,6 @@ export default function RelocationPage() {
         </div>
         <div className="selected" aria-live="polite">
           <div>
-            <p className="eyebrow">Your starting point</p>
             <h3>{destination.name}</h3>
             <p>{destination.detail}</p>
             <div className="source-links">
@@ -189,7 +226,6 @@ export default function RelocationPage() {
       </section>
       <section className="content checklist">
         <div className="heading">
-          <p className="eyebrow">Make the move clearer</p>
           <h2>Three details worth checking early</h2>
         </div>
         <div className="check-grid">

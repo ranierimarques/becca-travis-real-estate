@@ -37,7 +37,6 @@ export default function HuntsvilleFaqPage() {
 
       <header className="faq-hero">
         <div className="hero-inner">
-          <p className="eyebrow">North Alabama buyer guide</p>
           <h1>Good questions make for a clearer move.</h1>
           <p className="intro">
             Search local answers about homes, taxes, schools, inspections, financing,
@@ -63,7 +62,6 @@ export default function HuntsvilleFaqPage() {
 
       <section className="answers-section" aria-labelledby="answers-title">
         <div className="section-heading">
-          <p className="eyebrow">Local answers with sources</p>
           <h2 id="answers-title">Search buyer questions</h2>
           <p>Type a topic such as property tax, school zones, caveat emptor, VA loan, or water utilities.</p>
         </div>
@@ -72,7 +70,6 @@ export default function HuntsvilleFaqPage() {
 
       <section className="contact-band">
         <div>
-          <p className="eyebrow">Still have a question?</p>
           <h2>Ask Becca about your address.</h2>
           <p>County, schools, taxes, utilities, and inspection needs can vary by property. Bring the exact address when you are ready.</p>
         </div>

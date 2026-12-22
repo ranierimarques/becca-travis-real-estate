@@ -394,8 +394,8 @@ export default function Consultation() {
       />
       <div className="btPanel">
         <div>
-          <strong>Becca Travis · Coldwell Banker First</strong>
           <h1>{t(current[0], current[1])}</h1>
+          <p>Becca Travis · Coldwell Banker First</p>
           <p>{t(current[2], current[3])}</p>
           <p>
             {t('Prefer to call?', 'Prefere ligar?')}{' '}

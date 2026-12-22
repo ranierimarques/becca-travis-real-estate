@@ -91,7 +91,6 @@ export default function NorthAlabamaPropertyResearchPage() {
       <header className="hero">
         <div className="hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">A North Alabama buyer resource</p>
             <h1>Research the address before you fall for the house.</h1>
             <p className="hero-description">
               A listing tells you what is being sold. An address search helps you ask
@@ -129,7 +128,6 @@ export default function NorthAlabamaPropertyResearchPage() {
 
       <section id="research-checklist" className="content-section">
         <div className="section-heading">
-          <p className="eyebrow">A practical research file</p>
           <h2>Keep the official records behind each decision</h2>
           <p>
             Start with the official record for the exact property, not a neighborhood
@@ -189,7 +187,6 @@ export default function NorthAlabamaPropertyResearchPage() {
 
         <aside className="tax-note">
           <div>
-            <p className="eyebrow">Alabama tax calendar</p>
             <h2>Save the dates, then confirm the parcel record.</h2>
             <p>
               Alabama property taxes are due October 1 and become delinquent after
@@ -234,7 +231,6 @@ export default function NorthAlabamaPropertyResearchPage() {
 
       <section className="next-steps">
         <div>
-          <p className="eyebrow">Keep your research organized</p>
           <h2>Bring the right questions into your next conversation.</h2>
           <p>
             Record the address, parcel number, source links, and the date you checked each

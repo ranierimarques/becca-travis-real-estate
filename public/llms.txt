@@ -18,3 +18,17 @@
 - [Sell with Becca](https://beccatravis.com/sell-with-us)
 - [For sale by owner in Huntsville](https://beccatravis.com/fsbo-huntsville-al)
 - [Selling planner](https://beccatravis.com/listing-planner)
+
+## Data and guides
+- [Move worksheets](https://beccatravis.com/move-tools): Save commute comparisons on your device, print a tour plan and compare costs.
+- [Huntsville housing market](https://beccatravis.com/market-brief): Reporting periods, geography, sales counts and original sources.
+- [Request a conversation](https://beccatravis.com/consult): Appointments require confirmation.
+- [Guia em português](https://beccatravis.com/agenciamento/alabama): Mudança para Huntsville e Madison.
+- [Research a property](https://beccatravis.com/north-alabama-property-research): Start with an address.
+- [Closing checklist](https://beccatravis.com/north-alabama-closing-checklist)
+
+## Optional
+- [Public guide in Markdown](https://beccatravis.com/llms-full.txt)
+- [Professional profile in JSON-LD](https://beccatravis.com/becca-travis.json)
+- [Market observations in JSON](https://beccatravis.com/huntsville-market.json)
+- [Market updates in Atom](https://beccatravis.com/market.atom)
