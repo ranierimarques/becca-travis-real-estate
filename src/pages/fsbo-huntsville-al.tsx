@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { MetaSEO } from '@/common'
 
 export default function OwnerSale(){
@@ -10,6 +11,6 @@ return <main style={{maxWidth:760,margin:'auto',padding:'48px 24px',lineHeight:1
 <p>For example, an offer of $405,000 with a $9,000 buyer credit leaves $396,000 before other expenses. A $400,000 offer without that credit leaves $4,000 more if the other terms match.</p>
 <h2>What happens if your move comes first?</h2>
 <p>Decide who will handle showings, inspections and access for repairs after you leave. Add another month of carrying costs to your comparison and see whether that changes your choice.</p>
-<p><a href="/listing-planner">Make a selling plan</a> or <a href="/contact-us?intent=seller">ask Becca for a comparison</a>. Start with your neighborhood, approximate size and move date.</p>
+<p><Link href="/listing-planner">Make a selling plan</Link> or <Link href="/contact-us?intent=seller">ask Becca for a comparison</Link>. Start with your neighborhood, approximate size and move date.</p>
 <p>Becca Travis · Associate Broker · Coldwell Banker First · <a href="tel:+12563189066">256-318-9066</a></p>
 </main>}

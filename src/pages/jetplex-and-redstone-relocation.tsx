@@ -95,7 +95,7 @@ export default function RelocationPage() {
         <div className="hero-inner">
           <div>
             <p className="eyebrow">North Alabama relocation</p>
-            <h1>Moving to Huntsville? Start with the drive to work.</h1>
+            <h1>Moving to Huntsville for Redstone Arsenal or Research Park?</h1>
             <p className="intro">
               Relocating for the FBI, DoD, NASA Marshall, Jetplex or Cummings Research Park? Tell me your move date, budget and ideal drive time. I can help you narrow the search without needing your building, badge details or work schedule.
             </p>
@@ -119,6 +119,13 @@ export default function RelocationPage() {
           </figure>
         </div>
       </header>
+      <section className="content" style={{lineHeight:1.8}}>
+        <h2>Huntsville or Madison for an FBI or DoD move?</h2>
+        <p>Start with two addresses, one in each city. For a job at <a href="https://www.fbi.gov/about/huntsville">the FBI campus at Redstone Arsenal</a>, compare the drive to your authorized entrance. For Cummings Research Park, use the actual office entrance. A map pin in the middle of either campus can change which home looks closer.</p>
+        <p>Here’s how I compare the tradeoff. If one home saves 12 minutes each way and you commute four days a week, that’s 96 minutes a week. Over 48 workweeks you’d save nearly 77 hours. Those are example numbers. Use your own drive times before deciding what a shorter trip is worth.</p>
+        <p><Link href="/areas/madison">Explore Madison</Link> · <Link href="/areas/south-huntsville">Explore South Huntsville</Link> · <Link href="/areas/village-of-providence">Explore Village of Providence</Link></p>
+        <p>I’m Becca Travis, an Associate Broker with Coldwell Banker First. <Link href="/contact-us?intent=relocation">Send me two listing links and your move month</Link> and I’ll help compare the properties in English or Brazilian Portuguese. Keep work access details private.</p>
+      </section>
       <section id="explore" className="content">
         <div className="heading">
           <p className="eyebrow">Start with your destination</p>
@@ -234,7 +241,7 @@ export default function RelocationPage() {
 <p><strong>Before you arrive.</strong> Make a short list with the property address, your work entrance and the one thing you need to confirm at each home. Pull up the parcel first so you know which city or county offices to ask about permits and utilities.</p>
 <p><strong>Day one · Test the routine.</strong> Drive from the shortlist to work when you’d normally start or finish. Leave time for the route you’d use every day, including the assigned gate if you’ll be working on the Arsenal.</p>
 <p><strong>Day two · Revisit your finalists.</strong> Look at the two strongest options again. Compare your notes on layout, parking and maintenance. Write down any question about drainage, repairs or costs that needs an answer before you consider an offer.</p>
-<p><a href="/north-alabama-property-research">Check a parcel</a> · <a href="/agenciamento/alabama#huntsville-madison" lang="pt-BR">Guia em português</a> · <a href="/planning-tools">Plan your move</a></p></section>
+<p><Link href="/north-alabama-property-research">Check a parcel</Link> · <Link href="/agenciamento/alabama#huntsville-madison" lang="pt-BR">Guia em português</Link> · <Link href="/planning-tools">Plan your move</Link></p></section>
       <section className="contact-band">
         <div>
           <h2>Let’s make your move feel manageable.</h2>

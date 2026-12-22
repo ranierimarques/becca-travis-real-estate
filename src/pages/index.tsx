@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { NextPage } from 'next'
 import { MetaSEO } from '@/common'
 import {
@@ -23,7 +24,7 @@ const Page: NextPage = () => {
       />
 
       <Hero />
-      <p style={{padding:'24px',textAlign:'center',lineHeight:2,color:'#52213a',background:'#fff5ef'}}>Moving to Huntsville for work? <a href="/jetplex-and-redstone-relocation">Compare commutes</a> or <a href="tel:+12563189066">call Becca at 256-318-9066</a>. Selling on your own? <a href="/fsbo-huntsville-al">Compare your options</a>.</p>
+      <p style={{padding:'24px',textAlign:'center',lineHeight:2,color:'#52213a',background:'#fff5ef'}}>Moving to Huntsville for work? <Link href="/jetplex-and-redstone-relocation">Compare commutes</Link> or <a href="tel:+12563189066">call Becca at 256-318-9066</a>. Selling on your own? <Link href="/fsbo-huntsville-al">Compare your options</Link>.</p>
       <BuyerPaths />
       <Services />
       <Achievements />
