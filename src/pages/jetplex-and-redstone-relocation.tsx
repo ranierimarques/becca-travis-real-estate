@@ -6,7 +6,7 @@ const destinations = [
   {
     name: 'Redstone Arsenal & NASA Marshall',
     detail:
-      'Start with your assigned building and gate. NASA confirms Marshall is on Redstone Arsenal. Gate schedules and access requirements can change, so check the Army’s current visitor guidance before planning a drive.',
+      'Check your approved entrance privately. Compare the drive to that entrance from each home. NASA confirms Marshall is on Redstone Arsenal. Gate schedules and access requirements can change, so check the Army’s current visitor guidance before planning a drive.',
     sources: [
       {
         label: 'Redstone Arsenal gate and access information',
@@ -95,12 +95,11 @@ export default function RelocationPage() {
         <div className="hero-inner">
           <div>
             <p className="eyebrow">North Alabama relocation</p>
-            <h1>Find a home that fits your next chapter.</h1>
+            <h1>Moving to Huntsville? Start with the drive to work.</h1>
             <p className="intro">
-              Moving for Redstone Arsenal, Jetplex, NASA Marshall or Cummings Research
-              Park? Let’s look at your actual work location, your priorities and the
-              places that feel like home.
+              Relocating for the FBI, DoD, NASA Marshall, Jetplex or Cummings Research Park? Tell me your move date, budget and ideal drive time. I can help you narrow the search without needing your building, badge details or work schedule.
             </p>
+            <p>Independent real estate services. For relocation benefits, check with your employer or relocation coordinator before booking movers or signing a lease.</p>
             <div className="actions">
               <a className="primary" href="#explore">
                 Explore your work area
@@ -229,6 +228,13 @@ export default function RelocationPage() {
           </article>
         </div>
       </section>
+      <section className="content" style={{lineHeight:1.8}}>
+<h2>How to use a two-day house-hunting trip</h2>
+<p>Pick two areas and a few addresses before you book. Give each home the same checks so it’s easier to see what you’d be trading for a shorter commute, more space or a different monthly payment.</p>
+<p><strong>Before you arrive.</strong> Make a short list with the property address, your work entrance and the one thing you need to confirm at each home. Pull up the parcel first so you know which city or county offices to ask about permits and utilities.</p>
+<p><strong>Day one · Test the routine.</strong> Drive from the shortlist to work when you’d normally start or finish. Leave time for the route you’d use every day, including the assigned gate if you’ll be working on the Arsenal.</p>
+<p><strong>Day two · Revisit your finalists.</strong> Look at the two strongest options again. Compare your notes on layout, parking and maintenance. Write down any question about drainage, repairs or costs that needs an answer before you consider an offer.</p>
+<p><a href="/north-alabama-property-research">Check a parcel</a> · <a href="/agenciamento/alabama#huntsville-madison" lang="pt-BR">Guia em português</a> · <a href="/planning-tools">Plan your move</a></p></section>
       <section className="contact-band">
         <div>
           <h2>Let’s make your move feel manageable.</h2>
