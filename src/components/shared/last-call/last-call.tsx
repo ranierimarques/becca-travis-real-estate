@@ -107,7 +107,7 @@ export function LastCall() {
               },
             }}
           >
-            <Svg.Circles />
+            <Svg.Circles aria-hidden="true" />
           </Box>
         </Box>
         <S.IconContainer
@@ -126,7 +126,7 @@ export function LastCall() {
             },
           }}
         >
-          <Svg.Heart />
+          <Svg.Heart aria-hidden="true" />
         </S.IconContainer>
         <S.IconContainer
           css={{
@@ -144,7 +144,7 @@ export function LastCall() {
             },
           }}
         >
-          <Svg.Shield />
+          <Svg.Shield aria-hidden="true" />
         </S.IconContainer>
         <S.IconContainer
           css={{
@@ -163,7 +163,7 @@ export function LastCall() {
             },
           }}
         >
-          <Svg.Medal />
+          <Svg.Medal aria-hidden="true" />
         </S.IconContainer>
         <S.IconContainer
           css={{
@@ -176,7 +176,7 @@ export function LastCall() {
             },
           }}
         >
-          <Svg.Pin />
+          <Svg.Pin aria-hidden="true" />
         </S.IconContainer>
         <S.IconContainer
           css={{
@@ -189,7 +189,7 @@ export function LastCall() {
             },
           }}
         >
-          <Svg.House />
+          <Svg.House aria-hidden="true" />
         </S.IconContainer>
         <S.IconContainer
           css={{
@@ -202,7 +202,7 @@ export function LastCall() {
             },
           }}
         >
-          <Svg.Like />
+          <Svg.Like aria-hidden="true" />
         </S.IconContainer>
 
         <Box
