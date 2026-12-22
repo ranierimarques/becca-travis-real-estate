@@ -165,9 +165,26 @@ export default function AreaPage({
         image={photo.src}
         alt={photo.alt}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            url: `https://beccatravis.com/areas/${area.slug}`,
+            name: `${area.name}, Alabama | Becca Travis`,
+            about: {
+              '@type': 'Place',
+              '@id': `https://beccatravis.com/areas/${area.slug}#place`,
+              name: area.name,
+              description: area.introduction,
+              containedInPlace: { '@type': 'State', name: 'Alabama' },
+            },
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
       <S.Hero>
         <S.Wrap>
-          <S.Eyebrow>North Alabama community guide</S.Eyebrow>
           <S.Title>Discover {area.name}</S.Title>
           <S.Intro>{area.introduction}</S.Intro>
         </S.Wrap>
