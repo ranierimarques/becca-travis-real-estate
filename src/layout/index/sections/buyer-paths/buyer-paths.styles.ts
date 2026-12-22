@@ -139,7 +139,7 @@ export const Number = styled('span', {
   display: 'grid',
   placeItems: 'center',
   color: '$magenta1',
-  background: 'rgba($colors$tangerine5Rgb, 0.6)',
+  background: '#FADCD0',
   borderRadius: '50%',
   fontSize: 11,
   fontWeight: 750,
