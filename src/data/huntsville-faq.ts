@@ -11,6 +11,11 @@ export interface FaqItem {
 }
 
 export const huntsvilleFaq: FaqItem[] = [
+{"question": "How close is a home to the FBI campus at Redstone Arsenal?", "answer": "A distance to the installation boundary can be misleading. Compare the route to your authorized entrance at your usual travel time, then allow for entry and the drive inside. You can keep your work destination private.", "sources": [{"label": "FBI at Redstone", "url": "https://www.fbi.gov/about/huntsville"}], "topics": ["relocation", "Huntsville"]},
+{"question": "How do I get preapproved before moving to Huntsville?", "answer": "Ask lenders which income records they need for your new position and how they handle a future start date. Share documents through the lender\u2019s secure portal. Compare quotes using the same loan amount and down payment.", "sources": [{"label": "Compare loan offers", "url": "/mortgage-offer-comparison"}], "topics": ["relocation", "Huntsville"]},
+{"question": "What should I budget for closing costs?", "answer": "Ask for a Loan Estimate for your price and loan type. Compare total closing costs and estimated cash to close separately. For example, a $9,000 closing cost estimate on a $300,000 home equals 3%. That example is not a local average.", "sources": [{"label": "Compare lender estimates", "url": "/mortgage-offer-comparison"}], "topics": ["relocation", "Huntsville"]},
+{"question": "When should I start looking if my start date is fixed?", "answer": "Work backward from the day you need keys. Allow time for lender approval, inspections, appraisal and closing. If your reporting date comes first, compare temporary housing with the cost of overlapping a lease and a mortgage.", "sources": [{"label": "Plan a move", "url": "/jetplex-and-redstone-relocation"}], "topics": ["relocation", "Huntsville"]},
+{"question": "Which areas should I compare for a Cummings Research Park commute?", "answer": "Start with Madison, Village of Providence and Downtown Huntsville. Test each route from the property, check the assigned school with the district and compare nearby parks and daily errands. Ask for recent closed sales of similar homes within your budget.", "sources": [{"label": "Compare area guides", "url": "/areas"}], "topics": ["relocation", "Huntsville"]},
   {
     question: 'Do homes in Huntsville have basements?',
     answer:
