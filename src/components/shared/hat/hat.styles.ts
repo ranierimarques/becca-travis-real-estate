@@ -21,7 +21,7 @@ export const Hat = styled('span', {
         borderRadius: '9999px',
 
         lineHeight: '26px',
-        color: '$magenta3',
+        color: '$magenta6',
 
         '@bp3': {
           padding: '6px 15px',
