@@ -112,6 +112,7 @@ export function SearchInput({ navigate, ...props }: SearchProps) {
 
   return (
     <S.Form onSubmit={handleSearch} {...props}>
+      <label htmlFor="houses-search-input" id="houses-search-label" style={{position:"absolute",clipPath:"inset(50%)"}}>Search by address, neighborhood, city or ZIP code</label>
       <S.InputWrapper {...getComboboxProps({ onFocus: openMenu, onBlur: closeMenu })}>
         <S.Input
           type="text"
