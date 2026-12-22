@@ -412,6 +412,10 @@ function Request({ intent, pt, t }: { intent: Intent; pt: boolean; t: Translate 
           </details>
         )}
         <Reply intent={intent} t={t} />
+        <p style={{fontSize:'1rem'}}>
+          {t('For adults arranging real estate services. Leave out children’s information, financial documents and private work details. Web3Forms delivers your request, including the referral source, to Becca.', 'Para adultos interessados em serviços imobiliários. Não inclua dados de crianças, documentos financeiros ou informações confidenciais do trabalho. O Web3Forms envia seu pedido à Becca, incluindo a origem da visita.')}
+          {' '}<Link href="/privacy-notice">{t('Privacy notice','Aviso de privacidade em inglês')}</Link>
+        </p>
         <Consent intent={intent} t={t} />
         <button type="submit">
           {busy ? t('Sending…', 'Enviando…') : t('Send request', 'Enviar pedido')}
