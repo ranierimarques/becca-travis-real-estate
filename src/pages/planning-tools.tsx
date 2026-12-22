@@ -653,7 +653,6 @@ export default function PlanningToolsPage() {
       <header className="hero">
         <div className="hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">North Alabama home planning</p>
             <h1>Plan your next move with clear numbers.</h1>
             <p className="hero-description">
               Use the calculators to organize your first estimate, then take the questions
@@ -745,7 +744,6 @@ export default function PlanningToolsPage() {
 
       <section id="calculators" className="content-section">
         <div className="section-heading">
-          <p className="eyebrow">Start with an estimate</p>
           <h2>Three useful numbers for your next conversation</h2>
           <p>
             Example amounts are prefilled for the calculators. Replace them with your own
@@ -1056,7 +1054,6 @@ export default function PlanningToolsPage() {
 
       <section id="worksheets" className="content-section worksheet-section">
         <div className="section-heading">
-          <p className="eyebrow">Keep the details together</p>
           <h2>Worksheets for each step</h2>
           <p>
             Open a worksheet, check off prompts, and add notes while you plan. Print the
@@ -1168,7 +1165,6 @@ export default function PlanningToolsPage() {
 
       <section className="research-promo">
         <div>
-          <p className="eyebrow">Research beyond the listing</p>
           <h2>Plan the details around the home.</h2>
           <p>
             Compare written loan terms, research an exact address, and keep closing steps
@@ -1204,7 +1200,6 @@ export default function PlanningToolsPage() {
 
       <section className="contact-band">
         <div>
-          <p className="eyebrow">A useful next step</p>
           <h2>Bring this plan to Becca.</h2>
           <p>
             The selected tool, {activePlanningTool}, will be carried into your message so

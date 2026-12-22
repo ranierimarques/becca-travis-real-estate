@@ -60,7 +60,6 @@ export default function FollowUpCopyboard() {
       </Head>
       <div className="content">
         <header>
-          <p className="eyebrow">A conversation, in your words</p>
           <h1>Follow-up copyboard</h1>
           <p>
             Choose a language, add an area, and copy a message to personalize before you

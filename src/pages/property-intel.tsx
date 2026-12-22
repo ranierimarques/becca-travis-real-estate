@@ -58,7 +58,6 @@ export default function PropertyIntel() {
       />
       <section className="hero">
         <div className="inner">
-          <p className="kicker">North Alabama buyer tools</p>
           <h1>Start with an address.</h1>
           <p>
             Look up an estimated location and see what official maps show nearby. Bring

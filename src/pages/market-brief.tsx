@@ -37,8 +37,7 @@ export default function MarketBrief() {
           }),
         }}
       />
-      <article>
-        <p className="issue">Monthly market brief · November 2026</p>
+      <article id="2026-11">
         <h1>What sold in Huntsville and Madison County?</h1>
         <p>
           By <Link href="/why-becca">Becca Travis</Link> · Coldwell Banker First ·
@@ -131,6 +130,7 @@ export default function MarketBrief() {
             or call <a href="tel:+12563189066">256-318-9066</a>.
           </p>
         </section>
+      <p><a href="/huntsville-market.json" download>Download the figures as JSON</a> · <a href="/market.atom" rel="alternate" type="application/atom+xml">Subscribe via Atom</a></p>
       </article>
       <style jsx>{`
         .market {

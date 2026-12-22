@@ -1,3 +1,12 @@
+import { Eyebrow as LegacyLabel0 } from '../components/shared/buyer-concierge/buyer-concierge.styles'
+import { Eyebrow as LegacyLabel1 } from '../layout/agenciamento/nationwide-buyer/nationwide-buyer.styles'
+import { Eyebrow as LegacyLabel2 } from '../layout/agenciamento/state-guide/state-guide.styles'
+import { Eyebrow as LegacyLabel3 } from '../layout/areas/areas-page.styles'
+import { Eyebrow as LegacyLabel4 } from '../layout/communities/sections/payment-estimator/payment-estimator.styles'
+import { Eyebrow as LegacyLabel5 } from '../layout/homes/home-search-brief.styles'
+import { Eyebrow as LegacyLabel6 } from '../layout/index/sections/buyer-paths/buyer-paths.styles'
+import { Eyebrow as LegacyLabel7 } from '../resources/community-guides/madison.styles'
+import { Eyebrow as LegacyLabel8 } from '../resources/community-guides/styles'
 import type { AppProps } from 'next/app'
 import dynamic from 'next/dynamic'
 import Head from 'next/head'
@@ -51,6 +60,7 @@ const professionalIdentity = {
   },
 }
 
+const legacyLabels = [LegacyLabel0.selector,LegacyLabel1.selector,LegacyLabel2.selector,LegacyLabel3.selector,LegacyLabel4.selector,LegacyLabel5.selector,LegacyLabel6.selector,LegacyLabel7.selector,LegacyLabel8.selector,'.eyebrow','.kicker','.overline'].join(',')
 function PlanningLinks(){
   const router=useRouter()
   const isPortugueseBuyerRoute = router.pathname.startsWith('/agenciamento')
@@ -99,6 +109,9 @@ function MyApp({ Component, pageProps }: AppProps) {
     <QueryClientProvider client={queryClient}>
       <Hydrate state={pageProps.dehydratedState}>
         <Head>
+          <link rel="alternate" type="application/atom+xml" title="Huntsville market updates" href="/market.atom" />
+          <link rel="describedby" type="application/ld+json" href="/becca-travis.json" />
+          <link rel="help" type="text/plain" href="/llms.txt" />
           <script
             id="becca-professional-identity"
             type="application/ld+json"
@@ -106,6 +119,7 @@ function MyApp({ Component, pageProps }: AppProps) {
           />
           {['/','/why-becca'].includes(router.pathname) && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(router.pathname==='/'?{'@context':'https://schema.org','@type':'WebSite','@id':'https://beccatravis.com/#website',url:'https://beccatravis.com/',name:'Becca Travis',alternateName:'Becca Travis Real Estate Group'}:{'@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@id':professionalIdentity['@id']}})}}/>}
         </Head>
+        <style>{legacyLabels + "{display:none!important}"}</style>
         <style>{'.btSkip{position:fixed;top:0;left:0;z-index:99999;padding:16px;background:white;color:#632045;transform:translateY(-120%)}.btSkip:focus{transform:none}main p a{text-decoration:underline!important}:focus-visible{outline:3px solid #163e86!important;outline-offset:3px;box-shadow:0 0 0 3px white!important}'}</style>
         <a className="btSkip" href="#bt-start" onClick={event=>{
           const target=document.querySelector<HTMLElement>('main') || document.getElementById('bt-start')

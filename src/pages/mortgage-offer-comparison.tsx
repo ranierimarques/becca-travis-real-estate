@@ -219,7 +219,6 @@ export default function MortgageOfferComparisonPage() {
 
       <header className="hero">
         <div className="hero-inner">
-          <p className="eyebrow">A free buyer tool</p>
           <h1>Compare the loan, not just the rate.</h1>
           <p>
             Put two written offers side by side. Include points, lender credits, and a
