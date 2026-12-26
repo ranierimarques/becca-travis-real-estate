@@ -260,9 +260,7 @@ export function NationwideBuyer() {
 
             <S.PathsGrid>
               <S.PathCard>
-                <S.StateCount aria-hidden="true">AL</S.StateCount>
-                <S.PathLabel>Comprando no Alabama</S.PathLabel>
-                <h3>Eu sou sua profissional local.</h3>
+                <h3>Vou comprar um imóvel no Alabama</h3>
                 <p>
                   Ajudo você a conhecer as regiões, encontrar imóveis, avaliar opções,
                   preparar a oferta, negociar e acompanhar a compra.
@@ -273,11 +271,7 @@ export function NationwideBuyer() {
               </S.PathCard>
 
               <S.PathCard featured>
-                <S.StateCount light aria-hidden="true">
-                  49
-                </S.StateCount>
-                <S.PathLabel>Comprando em outro estado</S.PathLabel>
-                <h3>Eu organizo sua conexão local.</h3>
+                <h3>Vou comprar um imóvel em outro estado</h3>
                 <p>
                   Ajudo a organizar a busca e, com sua autorização, apresento você a um
                   corretor licenciado no destino. Esse profissional conduz os serviços

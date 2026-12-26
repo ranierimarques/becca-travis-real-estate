@@ -92,7 +92,7 @@ const measuredPages = new Set([
   '/', '/why-becca', '/jetplex-and-redstone-relocation', '/cummings-research-park',
   '/fsbo-huntsville-al', '/listing-planner', '/move-tools', '/market-brief',
   '/areas', '/sell-with-us', '/consult', '/client-feedback', '/contact-us',
-  '/agenciamento', '/blog', '/homes', '/planning-tools', '/free-property-evaluation'
+  '/agenciamento', '/blog', '/homes', '/home-repair-planner', '/planning-tools', '/free-property-evaluation'
 ])
 function publicPageView(event: {type:'pageview';url:string}) {
   try {
@@ -109,7 +109,7 @@ function MyApp({ Component, pageProps }: AppProps) {
   const [queryClient] = useState(() => new QueryClient())
   const isPortugueseBuyerRoute = router.pathname.startsWith('/agenciamento')
   const isSellerRoute =
-    router.pathname === '/listing-planner' || router.pathname === '/sell-with-us'
+    router.pathname === '/home-repair-planner' || router.pathname === '/fsbo-huntsville-al' || router.pathname === '/listing-planner' || router.pathname === '/sell-with-us'
   const hasFocusedBuyerTools =
     router.pathname === '/areas' ||
     router.pathname === '/planning-tools' ||

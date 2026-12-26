@@ -4,6 +4,7 @@ import { ArrowDown as ArrowDownSvg } from './svgs'
 export const Title = styled('h1', {
   fontWeight: 500,
   fontSize: 40,
+  maxWidth: 'calc(100% - 24px)',
   lineHeight: '56px',
   textAlign: 'center',
   color: '$grayW10',

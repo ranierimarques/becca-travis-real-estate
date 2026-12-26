@@ -4,6 +4,12 @@ import { FormEvent, useEffect, useRef, useState } from 'react'
 import { MetaSEO } from '@/common'
 
 const options = {
+  repairs: [
+    'Ask about repairs before selling',
+    'Pergunte sobre reparos antes de vender',
+    'I can help you decide which repairs to discuss before listing your home. This is a real estate conversation. Your email goes to me through Web3Forms. No contractor receives your request or your worksheet.',
+    'Posso ajudar você a decidir quais reparos discutir antes de anunciar seu imóvel. O assunto é a venda do imóvel. O Web3Forms envia seu e-mail para mim. Nenhum prestador recebe seu pedido ou sua planilha.',
+  ],
   story: [
     'Share your experience',
     'Conte sua experiência',
@@ -159,7 +165,9 @@ function Slot({ pt, t }: { pt: boolean; t: Translate }) {
 function Reply({ intent, t }: { intent: Intent; t: Translate }) {
   const callback = intent === 'callback'
   const [phone, setPhone] = useState(callback)
-  const emailOnly = ['move', 'maintenance', 'referral', 'story'].includes(intent)
+  const emailOnly = ['move', 'maintenance', 'referral', 'story', 'repairs'].includes(
+    intent
+  )
   return (
     <>
       {!emailOnly && (
@@ -206,15 +214,21 @@ function Reply({ intent, t }: { intent: Intent; t: Translate }) {
 }
 function Consent({ intent, t }: { intent: Intent; t: Translate }) {
   const channel = intent === 'maintenance' || intent === 'move'
-  const consent = channel
-    ? t(
-        'I request only the emails described above. I can reply STOP to unsubscribe.',
-        'Quero receber somente os e-mails descritos acima. Posso responder STOP para cancelar.'
-      )
-    : t(
-        'I agree to a personal reply from Becca Travis by the method selected for this request only.',
-        'Autorizo Becca Travis a responder somente a este pedido pelo meio escolhido.'
-      )
+  const consent =
+    intent === 'repairs'
+      ? t(
+          'I want Becca Travis to reply by email about preparing my home for sale. I am not signing up for marketing or contractor calls.',
+          'Quero uma resposta da Becca Travis por e-mail sobre a preparação do imóvel para a venda. Não autorizo publicidade nem ligações de prestadores.'
+        )
+      : channel
+      ? t(
+          'I request only the emails described above. I can reply STOP to unsubscribe.',
+          'Quero receber somente os e-mails descritos acima. Posso responder STOP para cancelar.'
+        )
+      : t(
+          'I agree to a personal reply from Becca Travis by the method selected for this request only.',
+          'Autorizo Becca Travis a responder somente a este pedido pelo meio escolhido.'
+        )
   return (
     <label className="btCheck">
       <input type="checkbox" name="consent" value={intent} required />
@@ -235,7 +249,7 @@ async function send(data: FormData, intent: Intent, pt: boolean, id: string) {
       ...Object.fromEntries(data),
       access_key: key,
       form_source: 'Consultation',
-      subject: 'New Contact Form',
+      subject: intent === 'repairs' ? 'Home sale repair inquiry' : 'New Contact Form',
       from_name: 'Becca Travis Website',
       lead_id: id,
       first_source: source(),
@@ -248,7 +262,13 @@ async function send(data: FormData, intent: Intent, pt: boolean, id: string) {
         : {}),
       time_zone: zone,
       consented_at: new Date().toISOString(),
-      consent_version: 'consult-v1',
+      consent_version: intent === 'repairs' ? 'repairs-email-v1' : 'consult-v1',
+      ...(intent === 'repairs'
+        ? {
+            reply_scope:
+              'Email reply from Becca only. No contractor contact or marketing.',
+          }
+        : {}),
     }
     const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -412,9 +432,14 @@ function Request({ intent, pt, t }: { intent: Intent; pt: boolean; t: Translate 
           </details>
         )}
         <Reply intent={intent} t={t} />
-        <p style={{fontSize:'1rem'}}>
-          {t('For adults arranging real estate services. Leave out children’s information, financial documents and private work details. Web3Forms delivers your request, including the referral source, to Becca.', 'Para adultos interessados em serviços imobiliários. Não inclua dados de crianças, documentos financeiros ou informações confidenciais do trabalho. O Web3Forms envia seu pedido à Becca, incluindo a origem da visita.')}
-          {' '}<Link href="/privacy-notice">{t('Privacy notice','Aviso de privacidade em inglês')}</Link>
+        <p style={{ fontSize: '1rem' }}>
+          {t(
+            'For adults arranging real estate services. Leave out children’s information, financial documents and private work details. Web3Forms delivers your request, including the referral source, to Becca.',
+            'Para adultos interessados em serviços imobiliários. Não inclua dados de crianças, documentos financeiros ou informações confidenciais do trabalho. O Web3Forms envia seu pedido à Becca, incluindo a origem da visita.'
+          )}{' '}
+          <Link href="/privacy-notice">
+            {t('Privacy notice', 'Aviso de privacidade em inglês')}
+          </Link>
         </p>
         <Consent intent={intent} t={t} />
         <button type="submit">

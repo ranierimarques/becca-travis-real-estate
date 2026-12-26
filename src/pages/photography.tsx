@@ -36,9 +36,11 @@ const photographs: Photo[] = [
     source: commons + 'File:Big_Spring_Park.jpg',
     terms: by4,
     treatment:
-      'Resized for the home page’s community card and the area directory. The two guides use the original image.',
+      'Resized for the home page, area directory, blog and two-day tour plan. The two guides use the original image.',
     pages: [
       ['Home', '/'],
+      ['Two-day tour', '/post/movingtohuntsville'],
+      ['Blog', '/blog/1'],
       guide,
       ['Huntsville', '/communities/huntsville'],
       ['Downtown Huntsville', '/areas/downtown-huntsville'],

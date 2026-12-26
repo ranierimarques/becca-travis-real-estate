@@ -24,5 +24,8 @@ export function getDate(
 ) {
   const dateOptions = typeof options === 'string' ? variantOptions[options] : options
 
-  return new Date(ISOString).toLocaleDateString(locale, dateOptions)
+  return new Date(ISOString).toLocaleDateString(locale, {
+    timeZone: 'America/Chicago',
+    ...dateOptions,
+  })
 }

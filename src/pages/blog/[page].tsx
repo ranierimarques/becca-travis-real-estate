@@ -3,6 +3,7 @@ import request, { gql } from 'graphql-request'
 import getReadingTime from 'reading-time'
 import { MetaSEO } from '@/common'
 import { Hero, Latest } from '@/layout/blog/sections'
+import { withHuntsvilleVisit } from '@/resources/huntsville-visit'
 
 const baseURL = 'https://api-us-east-1.hygraph.com/v2/cl5jvxz1t27ha01ujh7na0fn3/master'
 
@@ -54,6 +55,7 @@ interface PostsQuery {
       text: string
     }
     createdAt: string
+    updatedAt: string
   }[]
 }
 
@@ -81,10 +83,10 @@ const Page: NextPage<PostsProps> = ({
     <main>
       <MetaSEO
         canonicalPath={`/blog/${currentPage}`}
-        title={`Blog ${
+        title={`Huntsville Real Estate Guides${
           currentPage > 1 ? '- Page (' + currentPage + ')' : ''
         } | Becca Travis`}
-        description="Read the latest news from Alabama’s Real Estate. | Becca Travis"
+        description="Plan a two-day house hunt in Huntsville and Madison, compare neighborhoods and prepare for a first home purchase with Becca Travis."
         image="/sharing-cards/og-blog.jpg"
         alt="Get up-to-date about Alabama’s Real Estate."
       />
@@ -118,6 +120,7 @@ const query = gql`
         text
       }
       createdAt
+      updatedAt
     }
   }
 `
@@ -146,6 +149,7 @@ const query3 = gql`
         text
       }
       createdAt
+      updatedAt
     }
   }
 `
@@ -176,12 +180,12 @@ export async function getStaticProps({ params }: GetStaticPropsContext) {
     (a, b) => countedTags[b] - countedTags[a]
   )
 
-  const postsData = data.posts.map(post => ({
+  const postsData = data.posts.map(withHuntsvilleVisit).map(post => ({
     ...post,
     readingTime: getReadingTime(post.postContent.text).text,
   }))
 
-  const newPostData = newPost.posts.map(post => ({
+  const newPostData = newPost.posts.map(withHuntsvilleVisit).map(post => ({
     ...post,
     readingTime: getReadingTime(post.postContent.text).text,
   }))

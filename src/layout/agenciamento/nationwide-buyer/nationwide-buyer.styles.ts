@@ -1833,7 +1833,7 @@ export const TimelinePhase = styled('article', {
     borderRight: 0,
   },
   '& > span': {
-    color: '$tangerine1',
+    color: '$magenta6',
     fontSize: 11,
     fontWeight: 700,
     letterSpacing: '0.08em',

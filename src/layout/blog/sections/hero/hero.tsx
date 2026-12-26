@@ -37,13 +37,13 @@ export function Hero({ newPost }: HeroProps) {
           css={{ minWidth: 336, '@bp4': { minWidth: 'auto' } }}
         >
           <Hat>News</Hat>
-          <S.Title>Becca Travis Blog</S.Title>
+          <S.Title>Huntsville real estate guides</S.Title>
           <S.Description>
-            Be &quot;in the know&quot; of what&apos;s current and news <br />
-            worthy in Huntsville & North Alabama.
+            Plan a visit, compare two homes or work out what to ask before you make an
+            offer.
           </S.Description>
           <S.KeepExploring onClick={scrollTo}>
-            <Svg.CircleArrow /> Keep exploring
+            <Svg.CircleArrow aria-hidden="true" /> Browse the guides
           </S.KeepExploring>
         </Flex>
 

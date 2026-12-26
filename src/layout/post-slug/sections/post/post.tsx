@@ -185,6 +185,9 @@ export function Post({ data }: PostProps) {
           <Box
             css={{
               position: 'relative',
+              width: '100%',
+              maxWidth: 888,
+              minWidth: 0,
             }}
           >
             <Box
@@ -221,6 +224,10 @@ export function Post({ data }: PostProps) {
                 height="340"
                 priority
                 style={{
+                  width: '100%',
+                  height: 'auto',
+                  aspectRatio: '888 / 340',
+                  objectFit: 'cover',
                   borderRadius: '8px',
                   userSelect: 'none',
                   pointerEvents: 'none',
@@ -229,9 +236,7 @@ export function Post({ data }: PostProps) {
 
               <S.PostDetails>
                 <Flex align="center" css={{ gap: 16 }}>
-                  <span>
-                    {getDate(article.createdAt, 'en-US', 'long').replace(' ', ' - ')}
-                  </span>
+                  <span>{getDate(article.createdAt, 'en-US', 'long')}</span>
                   <Box css={{ bg: '$gray5', w: '4px', h: '4px', br: 999 }} />
                   <span>{data.readingTime}</span>
                 </Flex>
@@ -250,7 +255,14 @@ export function Post({ data }: PostProps) {
                       'short'
                     )}`}
                   >
-                    <S.TooltipButton>
+                    <S.TooltipButton
+                      type="button"
+                      aria-label={`Last updated on ${getDate(
+                        article.updatedAt,
+                        'en-US',
+                        'short'
+                      )}`}
+                    >
                       <ClockSvg />
                     </S.TooltipButton>
                   </Tooltip>
