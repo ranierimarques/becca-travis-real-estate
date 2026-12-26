@@ -35,7 +35,7 @@ export function MainNavbar() {
     <S.Nav aria-label="Site navigation">
       <S.Link
         href="/"
-        aria-label="Becca Travis, Associate Broker, home"
+        aria-label="Becca Travis, Associate Broker · AL 000126941-1, home"
         onClick={hiddenMenuVisibility}
       >
         <Svg.Logo />

@@ -29,7 +29,6 @@ export function LocalPhotoGallery() {
     <section className="local-photos" aria-labelledby="local-photos-title">
       <div className="local-inner">
         <h2 id="local-photos-title">A few places around Huntsville</h2>
-        <p>Photographs from Becca’s photo library.</p>
         <div className="photo-grid">
           {photographs.map(photo => (
             <figure key={photo.src}>
@@ -60,12 +59,8 @@ export function LocalPhotoGallery() {
           font-weight: 500;
           line-height: 1.2;
         }
-        p {
-          color: #655a60;
-          font-size: 15px;
-          margin: 10px 0 24px;
-        }
         .photo-grid {
+          margin-top: 22px;
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 18px;

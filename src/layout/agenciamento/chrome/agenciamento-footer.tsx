@@ -48,6 +48,7 @@ export function AgenciamentoFooter() {
           <Link href="/terms-of-service">Termos de uso</Link>
           <Link href="/fair-housing-statement">Moradia justa</Link>
           <Link href="/accessibility-statement">Acessibilidade</Link>
+          <Link href="/photography">Fotografia</Link>
         </nav>
       </S.Legal>
     </S.Footer>

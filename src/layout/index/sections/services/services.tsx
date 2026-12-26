@@ -49,13 +49,6 @@ export function Services() {
           <Card key={data.title} data={data} />
         ))}
       </S.Cards>
-      <S.PhotoCredit>
-        Big Spring Park photo by{' '}
-        <a href="https://commons.wikimedia.org/wiki/File:Big_Spring_Park.jpg">
-          BullDawg2021
-        </a>
-        , resized. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-      </S.PhotoCredit>
     </Section>
   )
 }

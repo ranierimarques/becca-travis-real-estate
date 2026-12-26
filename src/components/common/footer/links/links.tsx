@@ -31,6 +31,7 @@ const utilsLinks = [
   { href: '/fair-housing-statement', text: 'Fair Housing Statement' },
   { href: '/dmca', text: 'DMCA' },
   { href: '/accessibility-statement', text: 'Accessibility statement' },
+  { href: '/photography', text: 'Photography' },
   { href: '/terms-of-service', text: 'Terms of service' },
   { href: '/fraud-alert', text: 'Fraud alert' },
 ]

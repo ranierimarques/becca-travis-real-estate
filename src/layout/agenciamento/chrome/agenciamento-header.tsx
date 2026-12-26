@@ -6,7 +6,10 @@ export function AgenciamentoHeader() {
   return (
     <S.Header>
       <S.Nav aria-label="Navegação em português">
-        <S.LogoLink href="/" aria-label="Página inicial de Becca Travis">
+        <S.LogoLink
+          href="/"
+          aria-label="Página inicial de Becca Travis, Associate Broker · AL 000126941-1"
+        >
           <Logo />
           <S.Credential lang="en">Associate Broker · AL 000126941-1</S.Credential>
         </S.LogoLink>

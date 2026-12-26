@@ -18,7 +18,7 @@ const Page: NextPage = () => {
       <section className="seller-intro">
         <div className="seller-intro-inner">
           <div className="seller-intro-copy">
-            <h1>What could you keep from a Huntsville home sale?</h1>
+            <h1>How much could you net on your Huntsville home?</h1>
             <p>
               A neighbor’s sale is a starting point. Did they replace the roof or give the
               buyer a credit? I’ll help you compare the homes that sold nearby, account
@@ -82,6 +82,11 @@ const Page: NextPage = () => {
           width: min(calc(100% - 48px), 1200px);
           margin: 0 auto;
           padding: 74px 0 66px;
+        }
+
+        .seller-intro-copy p a {
+          color: #692c49;
+          text-underline-offset: 4px;
         }
 
         .seller-intro-copy h1 {

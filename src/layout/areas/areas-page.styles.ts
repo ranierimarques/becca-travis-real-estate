@@ -311,12 +311,15 @@ export const TaxZoneTag = styled('span', {
 })
 
 export const SourceLink = styled('a', {
+  display: 'inline-block',
+  minHeight: 28,
   color: '$gray3',
   fontSize: 13,
   lineHeight: 1.45,
   textDecoration: 'underline',
 })
 export const ListingLink = styled('a', {
+  minHeight: 28,
   display: 'inline-block',
   color: '$magenta6',
   fontSize: 13,
@@ -506,13 +509,6 @@ export const SceneDetail = styled('p', {
   color: '$gray2',
   fontSize: 13,
   lineHeight: 1.5,
-})
-export const SceneCredit = styled('a', {
-  ...textLink,
-  color: '$gray2',
-  fontSize: 12,
-  lineHeight: 1.4,
-  textDecoration: 'underline',
 })
 export const CommuteOverview = styled('div', {
   display: 'grid',

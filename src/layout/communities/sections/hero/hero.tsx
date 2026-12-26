@@ -2,6 +2,7 @@ import { StaticImageData } from 'next/image'
 import { Button, Image } from '@/common'
 import { Hat } from '@/shared'
 import { Section } from '@/template'
+import { PhotoLink } from '../../../../components/shared/photo-link'
 import * as S from './hero.styles'
 import * as Img from './images'
 
@@ -15,11 +16,8 @@ type Communities = {
     description: string
     image: StaticImageData | string
     imageAlt: string
-    source?: string
-    caption?: string
-    credit?: string
-    license?: string
-    licenseLabel?: string
+    caption: string
+    creditId?: string
   }
 }
 
@@ -30,7 +28,8 @@ const communities: Communities = {
       'Explore northwest Madison County with a practical guide to local neighborhoods, everyday routes, and the details to check by address.',
     image: Img.harvest,
     imageAlt: 'Wooded hills in warm evening light',
-    source: 'https://unsplash.com/pt-br/fotografias/uttvGsYg1DI',
+    creditId: 'harvest',
+    caption: 'Wooded hills · illustrative view',
   },
   huntsville: {
     title: 'Find your place in Huntsville',
@@ -38,7 +37,7 @@ const communities: Communities = {
       'Explore Huntsville neighborhoods and compare home styles, commute routes, and the places that shape your daily routine.',
     image: '/images/home-inspiration/big-spring-park-camera-roll.webp',
     imageAlt: 'Fountain and skyline at Big Spring Park in downtown Huntsville',
-    caption: 'Big Spring Park, Huntsville · From Becca’s photo library',
+    caption: 'Big Spring Park, Huntsville',
   },
   'hampton cove': {
     title: 'Explore Hampton Cove',
@@ -46,11 +45,8 @@ const communities: Communities = {
       'Get to know southeast Huntsville, from neighborhood settings to the questions worth checking before you choose an address.',
     image: Img.haysNaturePreserve,
     imageAlt: 'Footbridge over the Flint River at Hays Nature Preserve',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Hays_Nature_Preserve_-_Flint_River_Greenway_Bridge.jpg',
-    credit: 'GranCavallo',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
+    creditId: 'hays',
+    caption: 'Flint River Greenway, Hays Nature Preserve',
   },
   decatur: {
     title: 'Explore life in Decatur',
@@ -58,11 +54,8 @@ const communities: Communities = {
       'Start with the river city’s neighborhoods, downtown character, and the local details that can shape your home search.',
     image: Img.bankStreetDecatur,
     imageAlt: 'Historic buildings on Bank Street in Decatur',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Bank_Street_Decatur_July_2010_01.jpg',
-    credit: 'Chris Pruitt',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    licenseLabel: 'CC BY SA 3.0',
+    creditId: 'decatur',
+    caption: 'Bank Street, Decatur',
   },
   athens: {
     title: 'Make room for Athens',
@@ -70,11 +63,8 @@ const communities: Communities = {
       'Compare historic Athens and nearby Limestone County communities with a clear guide to local settings and address-specific details.',
     image: Img.limestoneCourthouse,
     imageAlt: 'Limestone County Courthouse in downtown Athens',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Limestone_County_Courthouse,_Athens,_Alabama_01.jpg',
-    credit: 'Carol M. Highsmith',
-    license: 'https://www.loc.gov/pictures/collection/highsm/about.html',
-    licenseLabel: 'Library of Congress',
+    creditId: 'athens',
+    caption: 'Limestone County Courthouse, Athens',
   },
   meridianville: {
     title: 'Discover Meridianville',
@@ -82,7 +72,8 @@ const communities: Communities = {
       'Explore north Madison County neighborhoods, open settings, and the services and school assignments to verify for each property.',
     image: Img.meridianville,
     imageAlt: 'Mature trees around an open green lawn',
-    source: 'https://unsplash.com/pt-br/fotografias/w_k-BFRiqJ0',
+    creditId: 'meridianville',
+    caption: 'Trees and open lawn · illustrative view',
   },
 }
 
@@ -123,31 +114,10 @@ export function Hero({ communityName }: HeroProps) {
             />
           </S.ImageFrame>
           <S.ImageSource>
-            {community.caption ? (
-              community.caption
-            ) : community.credit ? (
-              <>
-                Photo by{' '}
-                <a href={community.source} target="_blank" rel="noopener noreferrer">
-                  {community.credit}
-                </a>
-                {community.license && (
-                  <>
-                    ,{' '}
-                    <a href={community.license} target="_blank" rel="noopener noreferrer">
-                      {community.licenseLabel}
-                    </a>
-                  </>
-                )}
-                . Display crop only.
-              </>
+            {community.creditId ? (
+              <PhotoLink id={community.creditId} label={community.caption} />
             ) : (
-              <>
-                Representative photo via{' '}
-                <a href={community.source} target="_blank" rel="noopener noreferrer">
-                  Unsplash
-                </a>
-              </>
+              community.caption
             )}
           </S.ImageSource>
         </S.Figure>

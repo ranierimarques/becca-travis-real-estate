@@ -136,11 +136,7 @@ export function StateDirectory() {
                 <h3>{group.name}</h3>
                 <S.Grid>
                   {group.states.map(state => (
-                    <S.StateLink
-                      key={state.slug}
-                      href={`/agenciamento/${state.slug}`}
-                      aria-label={`Guia para comprar casa ${state.locationPhrase} em português`}
-                    >
+                    <S.StateLink key={state.slug} href={`/agenciamento/${state.slug}`}>
                       <strong>{state.abbreviation}</strong>
                       <span>
                         <strong>{state.name}</strong>

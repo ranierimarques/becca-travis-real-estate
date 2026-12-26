@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { MetaSEO } from '@/common'
 import * as S from '@/resources/community-guides/madison.styles'
+import { PhotoLink } from '../../components/shared/photo-link'
 
 const contactHref = '/contact-us?intent=area-help&area=Madison'
 const schoolZones = 'https://www.madisoncity.k12.al.us/school-zones-2'
@@ -137,12 +138,7 @@ export default function MadisonAreaPage() {
               />
             </S.HeroImage>
             <figcaption>
-              Historic downtown Madison. Photo by{' '}
-              <a href="https://commons.wikimedia.org/wiki/File:Madison_Alabama_Downtown_2024.jpg">
-                Republic of Selmaria
-              </a>
-              , resized.{' '}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY SA 4.0</a>.
+              <PhotoLink id="madison" label="Historic downtown Madison" />
             </figcaption>
           </S.HeroPhoto>
         </S.HeroInner>
@@ -251,12 +247,7 @@ export default function MadisonAreaPage() {
               />
             </S.FieldImage>
             <figcaption>
-              Toyota Field in 2025. Photo by{' '}
-              <a href="https://commons.wikimedia.org/wiki/File:Rocket_City_Trash_Pandas_vs_Chattanooga_Lookouts,_Madison_AL_June_2025.jpg">
-                Paul Lowry
-              </a>
-              , resized.{' '}
-              <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
+              <PhotoLink id="toyota-field" label="Toyota Field, Madison · June 2025" />
             </figcaption>
           </S.FieldPhoto>
           <S.PhotoBandCopy>

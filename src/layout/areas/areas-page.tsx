@@ -9,6 +9,7 @@ import { BuydownComparison } from '@/layout/site-tools/buydown-comparison/buydow
 import { InfrastructureExplorer } from '@/layout/site-tools/infrastructure-explorer/infrastructure-explorer'
 import { SmartConcessionOptimizer } from '@/layout/site-tools/smart-concession-optimizer/smart-concession-optimizer'
 import { Section } from '@/template'
+import { PhotoLink } from '../../components/shared/photo-link'
 import { huntsvilleFaq } from '../../data/huntsville-faq'
 import * as S from './areas-page.styles'
 
@@ -56,10 +57,7 @@ const lifestyleScenes = [
     src: '/images/real/big-spring-park.webp',
     alt: 'Big Spring Park lake with downtown Huntsville buildings beyond it',
     href: '/communities/huntsville',
-    photoSource: 'https://commons.wikimedia.org/wiki/File:Big_Spring_Park.jpg',
-    photoCredit: 'Photo by BullDawg2021, resized',
-    photoLicense: 'https://creativecommons.org/licenses/by/4.0/',
-    photoLicenseLabel: 'CC BY 4.0',
+    creditId: 'big-spring-park',
   },
   {
     title: 'A Huntsville welcome',
@@ -67,8 +65,7 @@ const lifestyleScenes = [
     src: '/images/real/huntsville-mural.webp',
     alt: 'Welcome to Huntsville mural in downtown Huntsville',
     href: '/communities/huntsville',
-    photoSource: 'https://unsplash.com/pt-br/fotografias/6Qo5-GUXFqc',
-    photoCredit: 'Photo via Unsplash',
+    creditId: 'mural',
   },
   {
     title: 'Hays Nature Preserve',
@@ -76,11 +73,7 @@ const lifestyleScenes = [
     src: '/images/real/hays-nature-preserve.webp',
     alt: 'Footbridge over the Flint River at Hays Nature Preserve',
     href: '/communities/hampton-cove',
-    photoSource:
-      'https://commons.wikimedia.org/wiki/File:Hays_Nature_Preserve_-_Flint_River_Greenway_Bridge.jpg',
-    photoCredit: 'Photo by GranCavallo, cropped',
-    photoLicense: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    photoLicenseLabel: 'CC BY SA 4.0',
+    creditId: 'hays',
   },
 ] as const
 
@@ -429,11 +422,7 @@ type OverviewPhoto = {
   src: string
   alt: string
   caption: string
-  source?: string
-  credit?: string
-  license?: string
-  licenseLabel?: string
-  changes?: string
+  creditId?: string
 }
 
 // Each caption names the place photographed, including for regional views.
@@ -462,65 +451,37 @@ const overviewPhotos: Record<string, OverviewPhoto> = {
     src: '/images/real/hays-nature-preserve.webp',
     alt: 'Flint River Greenway bridge at Hays Nature Preserve in Huntsville',
     caption: 'Hays Nature Preserve, Huntsville · regional view',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Hays_Nature_Preserve_-_Flint_River_Greenway_Bridge.jpg',
-    credit: 'GranCavallo',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
-    changes: 'cropped to fit',
+    creditId: 'hays',
   },
   madison: {
     src: '/images/areas/madison-station-2024.jpg',
     alt: 'Storefronts in historic downtown Madison, Alabama',
     caption: 'Downtown Madison',
-    source: 'https://commons.wikimedia.org/wiki/File:Madison_Alabama_Downtown_2024.jpg',
-    credit: 'Republic of Selmaria',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
-    changes: 'resized and cropped to fit',
+    creditId: 'madison',
   },
   hartselle: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/100s_Main_St_Hartselle_Feb_2012_01.jpg',
     alt: 'Main Street in Hartselle, Alabama',
     caption: 'Main Street, Hartselle',
-    source:
-      'https://commons.wikimedia.org/wiki/File:100s_Main_St_Hartselle_Feb_2012_01.jpg',
-    credit: 'Chris Pruitt',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    licenseLabel: 'CC BY SA 3.0',
-    changes: 'cropped to fit',
+    creditId: 'hartselle',
   },
   guntersville: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Guntersville_City_and_Lake_%2835108179154%29.jpg',
     alt: 'Aerial view of Guntersville and the lake',
     caption: 'Guntersville and the lake',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Guntersville_City_and_Lake_(35108179154).jpg',
-    credit: 'formulanone',
-    license: 'https://creativecommons.org/licenses/by-sa/2.0/',
-    licenseLabel: 'CC BY SA 2.0',
-    changes: 'cropped to fit',
+    creditId: 'guntersville',
   },
   scottsboro: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Jackson_County_Courthouse%2C_Scottsboro%2C_Alabama.jpg',
     alt: 'Jackson County Courthouse in Scottsboro, Alabama',
     caption: 'Jackson County Courthouse, Scottsboro',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Jackson_County_Courthouse,_Scottsboro,_Alabama.jpg',
-    credit: 'Carol M. Highsmith',
-    license: 'https://www.loc.gov/pictures/item/2010639631/',
-    licenseLabel: 'Public domain',
+    creditId: 'scottsboro',
   },
   twickenham: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/9/9e/Cox_House%2C_Huntsville%2C_AL._Twickenham.jpg',
     alt: 'Cox House in the Twickenham Historic District of Huntsville',
     caption: 'Twickenham, Huntsville',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Cox_House,_Huntsville,_AL._Twickenham.jpg',
-    credit: 'Voxinferior',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
-    changes: 'cropped to fit',
+    creditId: 'twickenham',
   },
 }
 
@@ -751,28 +712,9 @@ export default function AreasPage() {
                 />
                 <S.ScenePhotoLabel href={scene.href}>{scene.title}</S.ScenePhotoLabel>
               </S.SceneFrame>
-              <S.SceneDetail>{scene.detail}</S.SceneDetail>
-              {'photoSource' in scene && (
-                <>
-                  <S.SceneCredit
-                    href={scene.photoSource}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    {scene.photoCredit}
-                  </S.SceneCredit>
-                  {'photoLicense' in scene && (
-                    <S.SceneCredit
-                      href={scene.photoLicense}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      {' '}
-                      · {scene.photoLicenseLabel}
-                    </S.SceneCredit>
-                  )}
-                </>
-              )}
+              <S.SceneDetail>
+                <PhotoLink id={scene.creditId} label={scene.detail} />
+              </S.SceneDetail>
             </S.SceneCard>
           ))}
         </S.SceneGrid>
@@ -937,34 +879,13 @@ export default function AreasPage() {
                       loading="lazy"
                     />
                     <figcaption>
-                      {photo.caption}
-                      {regionalLabel}.{' '}
-                      {photo.source ? (
-                        <>
-                          <a
-                            href={photo.source}
-                            target="_blank"
-                            rel="noreferrer noopener"
-                          >
-                            {photo.credit}
-                          </a>
-                          {photo.changes ? `, ${photo.changes}` : ''}
-                          {photo.license && (
-                            <>
-                              ,{' '}
-                              <a
-                                href={photo.license}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                              >
-                                {photo.licenseLabel}
-                              </a>
-                            </>
-                          )}
-                          .
-                        </>
+                      {photo.creditId ? (
+                        <PhotoLink
+                          id={photo.creditId}
+                          label={photo.caption + regionalLabel}
+                        />
                       ) : (
-                        'Becca’s camera roll.'
+                        photo.caption + regionalLabel
                       )}
                     </figcaption>
                   </S.AreaThumbnail>

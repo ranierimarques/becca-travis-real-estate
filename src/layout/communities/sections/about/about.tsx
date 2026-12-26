@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { PhotoLink } from '../../../../components/shared/photo-link'
 import * as S from './about.styles'
 
 interface AboutProps {
@@ -180,37 +181,27 @@ const localPhotos: Record<
   {
     src: string
     alt: string
-    source: string
-    author: string
-    license: string
-    label: string
+    creditId: string
+    caption: string
   }
 > = {
   huntsville: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/e/ef/Big_Spring_Park.jpg',
     alt: 'Big Spring Park in Huntsville',
-    source: 'https://commons.wikimedia.org/wiki/File:Big_Spring_Park.jpg',
-    author: 'BullDawg2021',
-    license: 'https://creativecommons.org/licenses/by/4.0/',
-    label: 'CC BY 4.0',
+    creditId: 'big-spring-park',
+    caption: 'Big Spring Park, Huntsville',
   },
   athens: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/5/5a/Limestone_County_Courthouse%2C_Athens%2C_Alabama_01.jpg',
     alt: 'Limestone County Courthouse in downtown Athens',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Limestone_County_Courthouse,_Athens,_Alabama_01.jpg',
-    author: 'Carol M. Highsmith',
-    license: 'https://www.loc.gov/pictures/collection/highsm/about.html',
-    label: 'Library of Congress, no known copyright restrictions',
+    creditId: 'athens',
+    caption: 'Limestone County Courthouse, Athens',
   },
   decatur: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Bank_Street_Decatur_July_2010_01.jpg',
     alt: 'Historic buildings on Bank Street in Decatur',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Bank_Street_Decatur_July_2010_01.jpg',
-    author: 'Chris Pruitt',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    label: 'CC BY SA 3.0',
+    creditId: 'decatur',
+    caption: 'Bank Street, Decatur',
   },
 }
 
@@ -228,8 +219,7 @@ export function About({ communityName }: AboutProps) {
         <S.LocalPhoto>
           <img src={photo.src} alt={photo.alt} loading="lazy" />
           <figcaption>
-            Photo by <a href={photo.source}>{photo.author}</a>,{' '}
-            <a href={photo.license}>{photo.label}</a>. No changes made.
+            <PhotoLink id={photo.creditId} label={photo.caption} />
           </figcaption>
         </S.LocalPhoto>
       )}
