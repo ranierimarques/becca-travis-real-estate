@@ -9,8 +9,8 @@ const Page: NextPage = () => {
     <main>
       <MetaSEO
         canonicalPath="/sell-with-us"
-        title="Sell Your Home | Becca Travis"
-        description="Organize your home details and next steps in a private selling plan. Talk with Becca Travis about your North Alabama sale when you are ready."
+        title="Selling Your Home in Huntsville, AL | Becca Travis"
+        description="Compare nearby sales, repairs and moving costs before you set a list price. Plan your Huntsville home sale or ask Becca Travis for a property evaluation."
         image="/images/home-inspiration/living-room-fireplace.webp"
         alt="Bright living room with a fireplace and windows"
       />
@@ -18,20 +18,33 @@ const Page: NextPage = () => {
       <section className="seller-intro">
         <div className="seller-intro-inner">
           <div className="seller-intro-copy">
-            <h1>Start your home sale with a plan.</h1>
+            <h1>What could you keep from a Huntsville home sale?</h1>
             <p>
-              Get clear on your next steps before you list. Gather your home details, see
-              what to verify, and bring focused questions to a conversation when you are
-              ready.
+              A neighbor’s sale is a starting point. Did they replace the roof or give the
+              buyer a credit? I’ll help you compare the homes that sold nearby, account
+              for repairs and work back from your move date.
             </p>
             <div className="seller-intro-actions">
               <Link href="/listing-planner" legacyBehavior>
                 <a className="seller-primary">Build my selling plan</a>
               </Link>
               <a className="seller-secondary" href="#seller-request">
-                I am ready to discuss selling
+                Talk through my sale
               </a>
             </div>
+            <p>
+              <Link
+                href="/free-property-evaluation"
+                style={{ textDecoration: 'underline' }}
+              >
+                Request a free home evaluation
+              </Link>{' '}
+              or{' '}
+              <Link href="/fsbo-huntsville-al" style={{ textDecoration: 'underline' }}>
+                compare selling on your own with listing
+              </Link>
+              .
+            </p>
           </div>
 
           <aside className="seller-preview" aria-label="Listing planner benefits">

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Button, Flex, Image } from '@/common'
 import { Section } from '@/template'
 import * as S from './about-huntsville.styles'
@@ -21,22 +22,22 @@ export function AboutHuntsville() {
       }}
     >
       <S.TextContainer>
-        <S.Title>About Huntsville</S.Title>
+        <S.Title>Where should I start looking in Huntsville?</S.Title>
         <S.Paragraph>
-          Downtown Huntsville has Big Spring Park, historic streets and places to visit.
-          Beyond the center, neighborhoods offer different home styles and daily routes.
-          Use the local guide to get oriented, then check schools, services, taxes and
-          your commute for each address you are considering.
+          If you have one day in town, pick two homes and one stop you make every week.
+          Drive to that stop from each front door. In Five Points, check where you’d park
+          when you get back. In Town Madison, repeat the trip on a game day at Toyota
+          Field. Which trip would you want to make twice a day?
         </S.Paragraph>
         <Flex css={{ gap: 12, flexWrap: 'wrap' }}>
           <Button
-            href="/communities/huntsville#about-huntsville"
+            href="/communities/huntsville"
             size={{
               '@initial': '3',
               '@bp1': '2',
             }}
           >
-            Learn more
+            Explore Huntsville
           </Button>
           <Button
             href="/north-alabama-closing-checklist#property-taxes"
@@ -49,6 +50,11 @@ export function AboutHuntsville() {
             Property taxes & closing checklist
           </Button>
         </Flex>
+        <p style={{ marginTop: 20, lineHeight: 1.7, color: '#58243c' }}>
+          <Link href="/huntsville-faq" style={{ textDecoration: 'underline' }}>
+            Get answers about local schools, inspections and closing costs
+          </Link>
+        </p>
       </S.TextContainer>
       <S.ImageContainer>
         <Image

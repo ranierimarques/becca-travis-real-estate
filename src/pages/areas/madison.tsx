@@ -1,9 +1,13 @@
 import Head from 'next/head'
 import Image from 'next/image'
+import Link from 'next/link'
 import { MetaSEO } from '@/common'
 import * as S from '@/resources/community-guides/madison.styles'
 
 const contactHref = '/contact-us?intent=area-help&area=Madison'
+const schoolZones = 'https://www.madisoncity.k12.al.us/school-zones-2'
+const description =
+  'Compare Madison, Alabama homes by street address. Check city limits and school zones in two counties, then plan a visit to downtown Madison and Toyota Field.'
 
 const places = [
   {
@@ -38,7 +42,7 @@ const places = [
 const searchAreas = [
   {
     title: 'Downtown and established streets',
-    text: 'Look at the home itself as closely as the setting: renovation history, parking, lot conditions and any historic district rules that apply to the address.',
+    text: 'Ask what the owners renovated, where you can park and whether historic district rules apply to the changes you have in mind.',
     source:
       'https://www.madisonal.gov/DocumentCenter/View/10223/HistoricMadisonStationGuidelines',
     sourceLabel: 'Historic district guidance',
@@ -60,13 +64,15 @@ const searchAreas = [
 const buyerChecks = [
   {
     title: 'Confirm the address',
-    text: 'A Madison mailing address does not establish the school zone. Use the district locator and county tax record for each property.',
-    source: 'https://www.madisoncity.k12.al.us/school-zones-2',
-    sourceLabel: 'School zone locator',
+    text: 'Match the street number and lot to the county record. If a new address is missing, ask the builder for the assigned address and parcel number.',
+    source: '/move-tools#madison',
+    sourceLabel: 'Check Madison city limits',
   },
   {
     title: 'Test your real route',
-    text: 'Drive from a potential home to the places you visit regularly at the times you would normally travel.',
+    text: 'Try both drives on similar weekdays. Include the turn out of the neighborhood and a stop you make on the way home.',
+    source: '/move-tools#compare',
+    sourceLabel: 'Compare two commutes',
   },
   {
     title: 'Read the property documents',
@@ -80,7 +86,7 @@ export default function MadisonAreaPage() {
       <MetaSEO
         canonicalPath="/areas/madison"
         title="Madison, Alabama Home Search and Local Guide | Becca Travis"
-        description="Explore historic Madison Station, Dublin Park, Rainbow Mountain, Clift Farm and Town Madison. Use a practical checklist to compare Madison homes by address."
+        description={description}
         image="/images/areas/madison-station-2024.jpg"
         alt="Historic downtown Madison, Alabama storefronts"
       />
@@ -93,8 +99,7 @@ export default function MadisonAreaPage() {
               '@type': 'WebPage',
               name: 'Madison, Alabama Home Search and Local Guide',
               url: 'https://beccatravis.com/areas/madison',
-              description:
-                'An original guide to exploring Madison, Alabama and comparing homes by address.',
+              description,
               about: {
                 '@type': 'Place',
                 name: 'Madison, Alabama',
@@ -110,15 +115,15 @@ export default function MadisonAreaPage() {
             <S.Eyebrow>Madison, Alabama area guide</S.Eyebrow>
             <S.Title>See Madison beyond the listing photos.</S.Title>
             <S.Lede>
-              Historic streets, outdoor stops and newer districts give you more than one
-              way to get to know Madison. Use this guide to explore, then compare homes by
-              the address and details that matter to you.
+              Two listings can say Madison and fall in different school systems. I’ll show
+              you where to check each address and what to look for on a drive from
+              historic downtown to Town Madison.
             </S.Lede>
             <S.HeroActions>
               <S.PrimaryAction href={contactHref}>
                 Request a Madison shortlist
               </S.PrimaryAction>
-              <S.TextAction href="#explore">Explore the guide</S.TextAction>
+              <S.TextAction href="#school-zones">Check a school zone</S.TextAction>
             </S.HeroActions>
           </S.HeroCopy>
           <S.HeroPhoto>
@@ -145,6 +150,7 @@ export default function MadisonAreaPage() {
 
       <S.JumpNav aria-label="Madison guide sections">
         <S.JumpInner>
+          <a href="#school-zones">School zones</a>
           <a href="#explore">Explore Madison</a>
           <a href="#home-search">Compare areas</a>
           <a href="#buyer-checklist">Buyer checklist</a>
@@ -152,13 +158,65 @@ export default function MadisonAreaPage() {
         </S.JumpInner>
       </S.JumpNav>
 
-      <S.Section id="explore">
+      <S.Section id="school-zones">
+        <S.SectionTop>
+          <S.SectionTitle>Which school system serves each home?</S.SectionTitle>
+          <S.SectionIntro>
+            Imagine two listings in Madison, AL 35756. Both homes are in Limestone County.
+            Open each property’s latest county tax record and look for the municipality
+            code. Here’s how one digit can change which district you call.
+          </S.SectionIntro>
+        </S.SectionTop>
+        <S.FaqGrid>
+          <S.FaqItem>
+            <h3>Home A · Limestone County 07</h3>
+            <p>
+              The county record shows Huntsville. Start with{' '}
+              <a href="https://www.huntsvillecityschools.org/page/enrollment">
+                Huntsville City Schools
+              </a>{' '}
+              to look up the school for this address.
+            </p>
+          </S.FaqItem>
+          <S.FaqItem>
+            <h3>Home B · Limestone County 09</h3>
+            <p>
+              The record shows Madison city limits. Open{' '}
+              <a href={schoolZones}>Madison City Schools</a> and choose School Locator to
+              check this address.
+            </p>
+          </S.FaqItem>
+          <S.FaqItem>
+            <h3>What if the record says Madison County?</h3>
+            <p>
+              Use the Madison County rows in the{' '}
+              <a href={schoolZones}>district’s county tax table</a>. Tax district 05 means
+              Madison city limits and 08 means Triana. Both point to Madison City Schools.
+            </p>
+          </S.FaqItem>
+          <S.FaqItem>
+            <h3>Which school would my child attend?</h3>
+            <p>
+              The code tells you which system to ask. Use the{' '}
+              <Link href="/move-tools#schools">school zone lookup for that district</Link>
+              , then ask the district to confirm the exact address, grade and school year
+              before you rely on the result.
+            </p>
+          </S.FaqItem>
+        </S.FaqGrid>
+        <S.HeroActions>
+          <S.PrimaryAction href={contactHref}>Ask me about two listings</S.PrimaryAction>
+          <S.TextAction href="/move-tools#madison">Find the county records</S.TextAction>
+        </S.HeroActions>
+      </S.Section>
+
+      <S.Section id="explore" css={{ paddingTop: 0, '@bp2': { paddingTop: 0 } }}>
         <S.SectionTop>
           <S.SectionEyebrow>Get a feel for the place</S.SectionEyebrow>
           <S.SectionTitle>Three good starting points</S.SectionTitle>
           <S.SectionIntro>
-            The places in Becca’s original Madison guide are a useful way to plan your
-            first visit. Here is what to look for and where to check current details.
+            Pick a stop you’d visit often. Try the drive there from each home and see how
+            the trip fits into your day.
           </S.SectionIntro>
         </S.SectionTop>
         <S.PlaceGrid>
@@ -274,10 +332,8 @@ export default function MadisonAreaPage() {
             <h3>Does a Madison address mean Madison City Schools?</h3>
             <p>
               No. Confirm the assigned district and school for the exact address using{' '}
-              <a href="https://www.madisoncity.k12.al.us/school-zones-2">
-                Madison City Schools’ locator
-              </a>
-              . The district also links to county tax records for checking boundaries.
+              <a href={schoolZones}>Madison City Schools’ locator</a>. The district also
+              links to county tax records for checking boundaries.
             </p>
           </S.FaqItem>
           <S.FaqItem>
@@ -314,10 +370,12 @@ export default function MadisonAreaPage() {
         </S.FaqGrid>
         <S.EndAction>
           <div>
-            <h2>Ready to make Madison more specific?</h2>
-            <p>Tell Becca what you want in a home and what you need to compare.</p>
+            <h2>Which Madison home should you tour first?</h2>
+            <p>
+              Send me two listing links and your move month. I’ll help you compare them.
+            </p>
           </div>
-          <S.PrimaryAction href={contactHref}>Start with my priorities</S.PrimaryAction>
+          <S.PrimaryAction href={contactHref}>Compare homes with Becca</S.PrimaryAction>
         </S.EndAction>
       </S.Section>
     </S.Page>

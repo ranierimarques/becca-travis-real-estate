@@ -1,5 +1,4 @@
 import { Box, Flex, Image } from '@/common'
-import { Hat } from '@/shared'
 import { Section } from '@/template'
 import * as S from './achievements.styles'
 import { becca } from './images'
@@ -43,11 +42,8 @@ export function Achievements() {
           },
         }}
       >
-        <Hat>Becca Travis Real Estate Group</Hat>
         <S.Line />
-        <S.Title>
-          Clear guidance from the first conversation through your next move.
-        </S.Title>
+        <S.Title>What would change your mind about a house?</S.Title>
       </Flex>
 
       <Box
@@ -65,9 +61,10 @@ export function Achievements() {
         }}
       >
         <S.Paragraph>
-          Our goal is to exceed your expectations and deliver top-notch results in real
-          estate. With a focus on achieving your goals and providing exceptional service,
-          we take pride in our satisfied customers who trust us to get the job done.
+          A house can look perfect on Sunday. What happens when you turn left out of the
+          neighborhood at 7:30 on Monday? Send me the two listings you keep coming back
+          to. I’ll help you compare the drive, the repairs and what each home would cost
+          you every month.
           <S.LineLeft aria-hidden="true" />
           <S.LineLeftSmall aria-hidden="true" />
         </S.Paragraph>
@@ -124,8 +121,10 @@ export function Achievements() {
             )
           })}
 
-          <li aria-hidden="true" style={{display:"contents"}}><S.LineRight aria-hidden="true" />
-          <S.LineRightSmall aria-hidden="true" /></li>
+          <li aria-hidden="true" style={{ display: 'contents' }}>
+            <S.LineRight aria-hidden="true" />
+            <S.LineRightSmall aria-hidden="true" />
+          </li>
         </S.Badges>
       </Box>
     </Section>
