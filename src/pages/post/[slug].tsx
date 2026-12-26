@@ -77,6 +77,16 @@ export async function getStaticProps({ params }: GetStaticPropsParams) {
   )
 
   const post = withHuntsvilleVisit(data.post)
+  // Clean pasted prose in these two legacy articles, preserving link URLs and formatting.
+  if (post.slug === 'welcome-to-our-new-website' || post.slug === 'deepdive') {
+    post.postContent = JSON.parse(JSON.stringify(post.postContent), (key, value) => {
+      if (key !== 'text' || typeof value !== 'string') return value
+      return value
+        .replace(/\u2060/g, '')
+        .replace('chapter, The greater Huntsville', 'chapter, the greater Huntsville')
+        .replace('welcome you home.Ready', 'welcome you home. Ready')
+    })
+  }
   const readingTime = getReadingTime(post.postContent.text).text
 
   return {
