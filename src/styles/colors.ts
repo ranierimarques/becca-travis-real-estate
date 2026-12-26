@@ -46,7 +46,7 @@ export const colors = {
   gray1: 'rgb(51, 48, 62)', // #33303E
   gray2: 'rgb(78, 75, 89)', // #4E4B59
   gray3: 'rgb(95, 92, 107)', // #5F5C6B
-  gray4: 'rgb(122, 119, 134)', // #7A7786
+  gray4: 'rgb(99, 95, 111)', // #635F6F
   gray5: 'rgb(140, 138, 151)', // #8C8A97
 
   grayW1: 'rgb(41, 57, 74)', // #29394A

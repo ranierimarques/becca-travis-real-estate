@@ -9,6 +9,7 @@ import { BuydownComparison } from '@/layout/site-tools/buydown-comparison/buydow
 import { InfrastructureExplorer } from '@/layout/site-tools/infrastructure-explorer/infrastructure-explorer'
 import { SmartConcessionOptimizer } from '@/layout/site-tools/smart-concession-optimizer/smart-concession-optimizer'
 import { Section } from '@/template'
+import { PhotoLink } from '../../components/shared/photo-link'
 import { huntsvilleFaq } from '../../data/huntsville-faq'
 import * as S from './areas-page.styles'
 
@@ -34,7 +35,7 @@ type TaxZone =
 
 interface AreaCardData {
   name: string
-  route?: string
+  guideName?: string
   detail: string
   commute: CommuteHub[]
   focus: AreaFocus[]
@@ -56,10 +57,7 @@ const lifestyleScenes = [
     src: '/images/real/big-spring-park.webp',
     alt: 'Big Spring Park lake with downtown Huntsville buildings beyond it',
     href: '/communities/huntsville',
-    photoSource: 'https://commons.wikimedia.org/wiki/File:Big_Spring_Park.jpg',
-    photoCredit: 'Photo by BullDawg2021, resized',
-    photoLicense: 'https://creativecommons.org/licenses/by/4.0/',
-    photoLicenseLabel: 'CC BY 4.0',
+    creditId: 'big-spring-park',
   },
   {
     title: 'A Huntsville welcome',
@@ -67,8 +65,7 @@ const lifestyleScenes = [
     src: '/images/real/huntsville-mural.webp',
     alt: 'Welcome to Huntsville mural in downtown Huntsville',
     href: '/communities/huntsville',
-    photoSource: 'https://unsplash.com/pt-br/fotografias/6Qo5-GUXFqc',
-    photoCredit: 'Photo via Unsplash',
+    creditId: 'mural',
   },
   {
     title: 'Hays Nature Preserve',
@@ -76,11 +73,7 @@ const lifestyleScenes = [
     src: '/images/real/hays-nature-preserve.webp',
     alt: 'Footbridge over the Flint River at Hays Nature Preserve',
     href: '/communities/hampton-cove',
-    photoSource:
-      'https://commons.wikimedia.org/wiki/File:Hays_Nature_Preserve_-_Flint_River_Greenway_Bridge.jpg',
-    photoCredit: 'Photo by GranCavallo, cropped',
-    photoLicense: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    photoLicenseLabel: 'CC BY SA 4.0',
+    creditId: 'hays',
   },
 ] as const
 
@@ -91,10 +84,88 @@ const commuteHubs: { destination: CommuteHub }[] = [
   { destination: 'Mazda-Toyota / I-65' },
 ]
 
+// Keep these links available before a visitor makes any filter selections.
+const guideGroups: { heading: string; links: [string, string][] }[] = [
+  {
+    heading: 'Central Huntsville',
+    links: [
+      ['Huntsville', '/communities/huntsville'],
+      ['Downtown Huntsville', '/areas/downtown-huntsville'],
+      ['Five Points', '/areas/five-points'],
+      ['Lincoln Mill', '/areas/lincoln-mill'],
+      ['Old Town', '/areas/old-town'],
+      ['Twickenham', '/areas/twickenham'],
+    ],
+  },
+  {
+    heading: 'South and east Huntsville',
+    links: [
+      ['Blossomwood', '/areas/blossomwood'],
+      ['Jones Valley', '/areas/jones-valley'],
+      ['Monte Sano', '/areas/monte-sano'],
+      ['South Huntsville', '/areas/south-huntsville'],
+    ],
+  },
+  {
+    heading: 'Madison and west Huntsville',
+    links: [
+      ['Madison', '/areas/madison'],
+      ['Clift Farm', '/areas/clift-farm'],
+      ['Town Madison', '/areas/town-madison'],
+      ['MidCity', '/areas/midcity'],
+      ['Village of Providence', '/areas/village-of-providence'],
+      ['West Huntsville', '/areas/west-huntsville'],
+    ],
+  },
+  {
+    heading: 'The Cove and nearby towns',
+    links: [
+      ['Big Cove', '/areas/big-cove'],
+      ['Hampton Cove', '/communities/hampton-cove'],
+      ['McMullen Cove', '/areas/mcmullen-cove'],
+      ['Owens Cross Roads', '/areas/owens-cross-roads'],
+      ['Gurley', '/areas/gurley'],
+    ],
+  },
+  {
+    heading: 'North of Huntsville',
+    links: [
+      ['Harvest', '/communities/harvest'],
+      ['Hazel Green', '/areas/hazel-green'],
+      ['Meridianville', '/communities/meridianville'],
+      ['New Market', '/areas/new-market'],
+      ['Toney', '/areas/toney'],
+    ],
+  },
+  {
+    heading: 'Across North Alabama',
+    links: [
+      ['Athens', '/communities/athens'],
+      ['Decatur', '/communities/decatur'],
+      ['Guntersville', '/areas/guntersville'],
+      ['Hartselle', '/areas/hartselle'],
+      ['Scottsboro', '/areas/scottsboro'],
+    ],
+  },
+]
+const guideLinks = guideGroups.flatMap(group => group.links)
+const guidePaths = new Map(guideLinks)
+
+function GuideLinks({ links }: { links: [string, string][] }) {
+  return (
+    <S.GuideList>
+      {links.map(([name, href]) => (
+        <li key={href}>
+          <a href={href}>{name}</a>
+        </li>
+      ))}
+    </S.GuideList>
+  )
+}
+
 const areas: AreaCardData[] = [
   {
     name: 'Huntsville',
-    route: '/communities/huntsville',
     detail:
       'Compare Five Points, Blossomwood, Jones Valley, South Huntsville, and Providence by home style, setting, and the exact route you need.',
     commute: [
@@ -110,7 +181,6 @@ const areas: AreaCardData[] = [
   },
   {
     name: 'Madison',
-    route: '/areas/madison',
     detail:
       'Explore historic Madison Station, local trails, Clift Farm, and Town Madison, then compare the exact address, route, and property details.',
     commute: ['Redstone Gate 9 / Research Park'],
@@ -121,7 +191,7 @@ const areas: AreaCardData[] = [
   },
   {
     name: 'Hampton Cove and Big Cove',
-    route: '/communities/hampton-cove',
+    guideName: 'Hampton Cove',
     detail:
       'Compare golf-area neighborhoods, McMullen Cove, and nearby greenway access. Confirm school assignment, utilities, and slope conditions by address.',
     commute: ['Redstone Gate 1 & 3', 'Medical District / Downtown'],
@@ -133,7 +203,7 @@ const areas: AreaCardData[] = [
   },
   {
     name: 'Harvest and Monrovia',
-    route: '/communities/harvest',
+    guideName: 'Harvest',
     detail:
       'The Jeff Road and northwest county area includes established subdivisions and larger-lot properties. Check utilities, septic or sewer, and school assignment for the parcel.',
     commute: ['Redstone Gate 9 / Research Park'],
@@ -144,7 +214,6 @@ const areas: AreaCardData[] = [
   },
   {
     name: 'Meridianville',
-    route: '/communities/meridianville',
     detail:
       'A north Madison County search area with established subdivisions, newer construction, and acreage options. Verify the county, school district, and water provider by address.',
     commute: [],
@@ -155,7 +224,7 @@ const areas: AreaCardData[] = [
   },
   {
     name: 'Athens and East Limestone',
-    route: '/communities/athens',
+    guideName: 'Athens',
     detail:
       'Compare historic Athens with East Limestone subdivisions and newer homes. The city and county school systems serve different addresses, so confirm the parcel before choosing a school area.',
     commute: ['Mazda-Toyota / I-65'],
@@ -166,7 +235,7 @@ const areas: AreaCardData[] = [
   },
   {
     name: 'Decatur and Priceville',
-    route: '/communities/decatur',
+    guideName: 'Decatur',
     detail:
       'Decatur offers historic districts, river-area neighborhoods, and access to parks. Priceville is a separate municipality. Confirm city limits, school assignment, and flood information by address.',
     commute: ['Mazda-Toyota / I-65'],
@@ -284,6 +353,7 @@ const areas: AreaCardData[] = [
   },
   {
     name: 'Gurley and Brownsboro',
+    guideName: 'Gurley',
     detail:
       'An east Madison County search area with foothill settings and properties outside the main city grid. Check slope, drainage, road access, and service providers.',
     commute: ['Medical District / Downtown'],
@@ -302,6 +372,7 @@ const areas: AreaCardData[] = [
   },
   {
     name: 'Guntersville and Lake Guntersville',
+    guideName: 'Guntersville',
     detail:
       'A lake-oriented search in Marshall County. Ask about shoreline rules, flood exposure, dock rights, and which public access applies to a specific property.',
     commute: [],
@@ -351,11 +422,7 @@ type OverviewPhoto = {
   src: string
   alt: string
   caption: string
-  source?: string
-  credit?: string
-  license?: string
-  licenseLabel?: string
-  changes?: string
+  creditId?: string
 }
 
 // Each caption names the place photographed, including for regional views.
@@ -384,65 +451,37 @@ const overviewPhotos: Record<string, OverviewPhoto> = {
     src: '/images/real/hays-nature-preserve.webp',
     alt: 'Flint River Greenway bridge at Hays Nature Preserve in Huntsville',
     caption: 'Hays Nature Preserve, Huntsville · regional view',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Hays_Nature_Preserve_-_Flint_River_Greenway_Bridge.jpg',
-    credit: 'GranCavallo',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
-    changes: 'cropped to fit',
+    creditId: 'hays',
   },
   madison: {
     src: '/images/areas/madison-station-2024.jpg',
     alt: 'Storefronts in historic downtown Madison, Alabama',
     caption: 'Downtown Madison',
-    source: 'https://commons.wikimedia.org/wiki/File:Madison_Alabama_Downtown_2024.jpg',
-    credit: 'Republic of Selmaria',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
-    changes: 'resized and cropped to fit',
+    creditId: 'madison',
   },
   hartselle: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/100s_Main_St_Hartselle_Feb_2012_01.jpg',
     alt: 'Main Street in Hartselle, Alabama',
     caption: 'Main Street, Hartselle',
-    source:
-      'https://commons.wikimedia.org/wiki/File:100s_Main_St_Hartselle_Feb_2012_01.jpg',
-    credit: 'Chris Pruitt',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    licenseLabel: 'CC BY SA 3.0',
-    changes: 'cropped to fit',
+    creditId: 'hartselle',
   },
   guntersville: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Guntersville_City_and_Lake_%2835108179154%29.jpg',
     alt: 'Aerial view of Guntersville and the lake',
     caption: 'Guntersville and the lake',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Guntersville_City_and_Lake_(35108179154).jpg',
-    credit: 'formulanone',
-    license: 'https://creativecommons.org/licenses/by-sa/2.0/',
-    licenseLabel: 'CC BY SA 2.0',
-    changes: 'cropped to fit',
+    creditId: 'guntersville',
   },
   scottsboro: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Jackson_County_Courthouse%2C_Scottsboro%2C_Alabama.jpg',
     alt: 'Jackson County Courthouse in Scottsboro, Alabama',
     caption: 'Jackson County Courthouse, Scottsboro',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Jackson_County_Courthouse,_Scottsboro,_Alabama.jpg',
-    credit: 'Carol M. Highsmith',
-    license: 'https://www.loc.gov/pictures/item/2010639631/',
-    licenseLabel: 'Public domain',
+    creditId: 'scottsboro',
   },
   twickenham: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/9/9e/Cox_House%2C_Huntsville%2C_AL._Twickenham.jpg',
     alt: 'Cox House in the Twickenham Historic District of Huntsville',
     caption: 'Twickenham, Huntsville',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Cox_House,_Huntsville,_AL._Twickenham.jpg',
-    credit: 'Voxinferior',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
-    changes: 'cropped to fit',
+    creditId: 'twickenham',
   },
 }
 
@@ -563,6 +602,10 @@ export default function AreasPage() {
           commuteFrom.trim()
         )}&destination=${encodeURIComponent(commuteTo.trim())}`
       : ''
+  const searchTerm = query.trim().toLowerCase()
+  const matchingGuides = searchTerm
+    ? guideLinks.filter(([name]) => name.toLowerCase().includes(searchTerm))
+    : []
   const filteredAreas = useMemo(
     () =>
       areas.filter(
@@ -570,12 +613,10 @@ export default function AreasPage() {
           (commute === 'All' || area.commute.includes(commute)) &&
           (focus === 'All' || area.focus.includes(focus)) &&
           (taxZone === 'All' || areaTaxZone(area.name) === taxZone) &&
-          (!query ||
-            `${area.name} ${area.detail}`
-              .toLowerCase()
-              .includes(query.toLowerCase().trim()))
+          (!searchTerm ||
+            `${area.name} ${area.detail}`.toLowerCase().includes(searchTerm))
       ),
-    [commute, focus, query, taxZone]
+    [commute, focus, searchTerm, taxZone]
   )
 
   return (
@@ -584,20 +625,21 @@ export default function AreasPage() {
         canonicalPath="/areas"
         locale="en_US"
         title="North Alabama Areas and Neighborhoods | Becca Travis"
-        description="Compare North Alabama communities, infrastructure, seller-credit options, warranty resources, school zones, and neighborhood listing searches."
+        description="Browse Huntsville and Madison neighborhood guides, compare commutes to Redstone Arsenal, and check school zones, utilities and taxes by address in North Alabama."
         image="/images/areas/downtown-huntsville.webp"
         alt="Downtown Huntsville skyline and park pond"
       />
       <S.Hero>
         <S.HeroInner>
           <S.HeroCopyBlock>
-            <S.Eyebrow>North Alabama</S.Eyebrow>
-            <S.HeroTitle>Find the area that fits your life</S.HeroTitle>
+            <S.HeroTitle>Huntsville and North Alabama neighborhood guides</S.HeroTitle>
             <S.HeroCopy>
-              Moving for Redstone Arsenal or Cummings Research Park? Compare two addresses at your usual travel time. Check the assigned school with the district, map a route to a park or greenway, and ask for recent sales of similar homes. A citywide average can hide a big difference between two streets.
+              Moving for Redstone Arsenal or Cummings Research Park? Pick two homes and
+              time the drive from each at the hour you leave for work. Then check the
+              school zone, utility provider and recent sales on each street.
             </S.HeroCopy>
             <S.HeroActions>
-              <Button href="#neighborhoods" size="2">
+              <Button href="#area-guides" size="2">
                 Explore area guides
               </Button>
               <S.HeroTextLink href="#commute-overview">
@@ -623,7 +665,8 @@ export default function AreasPage() {
         </S.HeroInner>
       </S.Hero>
       <S.StickyNav aria-label="Areas page navigation">
-        <a href="#neighborhoods">Neighborhoods</a>
+        <a href="#area-guides">Guides</a>
+        <a href="#neighborhoods">Compare areas</a>
         <a href="#infrastructure-explorer">Infrastructure</a>
         <a href="#commute-tax-calculator">Commute &amp; tax calculator</a>
         <a href="#smart-concession-optimizer">Seller credits</a>
@@ -632,6 +675,22 @@ export default function AreasPage() {
         <a href="#local-picks">Dog parks and Purple Cup districts</a>
         <a href="#huntsville-qa">Huntsville Q&amp;A</a>
       </S.StickyNav>
+
+      <Section hasMaxWidth id="area-guides" css={{ scrollMarginTop: 132 }}>
+        <S.Directory aria-labelledby="area-guides-heading">
+          <S.SectionTitle id="area-guides-heading">Find a guide by place</S.SectionTitle>
+          <S.Note>
+            Open a neighborhood guide or{' '}
+            <a href="#neighborhoods">compare areas by commute and lot size</a>.
+          </S.Note>
+          {guideGroups.map(group => (
+            <S.GuideRow key={group.heading}>
+              <h3>{group.heading}</h3>
+              <GuideLinks links={group.links} />
+            </S.GuideRow>
+          ))}
+        </S.Directory>
+      </Section>
 
       <Section hasMaxWidth id="lifestyle-settings">
         <S.SectionHeader>
@@ -653,28 +712,9 @@ export default function AreasPage() {
                 />
                 <S.ScenePhotoLabel href={scene.href}>{scene.title}</S.ScenePhotoLabel>
               </S.SceneFrame>
-              <S.SceneDetail>{scene.detail}</S.SceneDetail>
-              {'photoSource' in scene && (
-                <>
-                  <S.SceneCredit
-                    href={scene.photoSource}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    {scene.photoCredit}
-                  </S.SceneCredit>
-                  {'photoLicense' in scene && (
-                    <S.SceneCredit
-                      href={scene.photoLicense}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      {' '}
-                      · {scene.photoLicenseLabel}
-                    </S.SceneCredit>
-                  )}
-                </>
-              )}
+              <S.SceneDetail>
+                <PhotoLink id={scene.creditId} label={scene.detail} />
+              </S.SceneDetail>
             </S.SceneCard>
           ))}
         </S.SceneGrid>
@@ -687,12 +727,12 @@ export default function AreasPage() {
           <S.CommuteIntro>
             <S.SectionTitle>Begin with the drive that shapes your week</S.SectionTitle>
             <S.Note>
-              Choose the work hub or corridor you use most. The area list below will
-              narrow to places tagged for that search context.
+              Choose your destination to see areas to compare. You can change the
+              selection or clear it to see all areas.
             </S.Note>
             <S.CommuteDisclaimer>
-              Downtown Huntsville photograph. These choices filter area guides; check the
-              actual route from any home address.
+              The photo shows downtown Huntsville. Check the route from each address
+              before relying on a travel time.
             </S.CommuteDisclaimer>
           </S.CommuteIntro>
           <S.CommuteMap role="group" aria-label="Filter areas by commute destination">
@@ -717,9 +757,9 @@ export default function AreasPage() {
         </S.CommuteOverview>
       </Section>
 
-      <Section hasMaxWidth id="neighborhoods">
+      <Section hasMaxWidth id="neighborhoods" css={{ scrollMarginTop: 132 }}>
         <S.SectionHeader>
-          <S.SectionTitle>Explore North Alabama areas</S.SectionTitle>
+          <S.SectionTitle>Compare North Alabama areas</S.SectionTitle>
           <S.Note>
             Start with places and priorities. Then verify the property, school zone,
             taxes, utilities, and route at the exact address.
@@ -727,8 +767,8 @@ export default function AreasPage() {
         </S.SectionHeader>
         <S.Filters>
           <S.FilterGroup>
-            <S.FilterLabel>Destination to compare</S.FilterLabel>
-            <S.Pills>
+            <S.FilterLabel id="destination-label">Destination to compare</S.FilterLabel>
+            <S.Pills role="group" aria-labelledby="destination-label">
               {commuteOptions.map(option => (
                 <S.Pill
                   key={option}
@@ -743,8 +783,8 @@ export default function AreasPage() {
             </S.Pills>
           </S.FilterGroup>
           <S.FilterGroup>
-            <S.FilterLabel>Lot style</S.FilterLabel>
-            <S.Pills>
+            <S.FilterLabel id="lot-style-label">Lot style</S.FilterLabel>
+            <S.Pills role="group" aria-labelledby="lot-style-label">
               {focusOptions.map(option => (
                 <S.Pill
                   key={option}
@@ -759,8 +799,8 @@ export default function AreasPage() {
             </S.Pills>
           </S.FilterGroup>
           <S.FilterGroup>
-            <S.FilterLabel>Tax zone and school context</S.FilterLabel>
-            <S.Pills>
+            <S.FilterLabel id="tax-zone-label">Tax zone and school context</S.FilterLabel>
+            <S.Pills role="group" aria-labelledby="tax-zone-label">
               {taxZoneOptions.map(option => (
                 <S.Pill
                   key={option}
@@ -798,16 +838,27 @@ export default function AreasPage() {
             )}
           </S.SearchGroup>
         </S.Filters>
+        {matchingGuides.length > 0 && (
+          <S.GuideRow>
+            <h3>Guides matching the place name</h3>
+            <GuideLinks links={matchingGuides} />
+          </S.GuideRow>
+        )}
         <S.FilterNote>
-          These filters describe broad search contexts, not a guarantee for any home.
-          Confirm city limits, school assignment, tax district, lot features, and services
-          by parcel.
+          Filters apply to the area comparisons below. Confirm city limits, school
+          assignment, tax district, lot features and services for each property.
         </S.FilterNote>
         <S.ResultCount aria-live="polite">
+          {matchingGuides.length > 0 &&
+            `${matchingGuides.length} ${
+              matchingGuides.length === 1 ? 'guide' : 'guides'
+            } by name · `}
           {filteredAreas.length} {filteredAreas.length === 1 ? 'area' : 'areas'} shown
         </S.ResultCount>
         <S.AreaGrid>
           {filteredAreas.map(area => {
+            const guideName = area.guideName ?? area.name
+            const guidePath = guidePaths.get(guideName)
             const photo = overviewPhotos[overviewPhotoKeys[area.name] || 'park']
             const regionalLabel =
               area.name === 'Athens and East Limestone' ||
@@ -818,43 +869,23 @@ export default function AreasPage() {
               <S.AreaCard key={area.name}>
                 <S.AreaPreview>
                   <S.AreaThumbnail>
-                    <img
+                    <Image
                       src={photo.src}
                       alt={photo.alt}
-                      width="128"
-                      height="88"
+                      width={128}
+                      height={88}
+                      sizes="(max-width: 374px) calc(100vw - 32px), (max-width: 1023px) 104px, 128px"
+                      unoptimized={photo.src.startsWith('https://')}
                       loading="lazy"
-                      decoding="async"
                     />
                     <figcaption>
-                      {photo.caption}
-                      {regionalLabel}.{' '}
-                      {photo.source ? (
-                        <>
-                          <a
-                            href={photo.source}
-                            target="_blank"
-                            rel="noreferrer noopener"
-                          >
-                            {photo.credit}
-                          </a>
-                          {photo.changes ? `, ${photo.changes}` : ''}
-                          {photo.license && (
-                            <>
-                              ,{' '}
-                              <a
-                                href={photo.license}
-                                target="_blank"
-                                rel="noreferrer noopener"
-                              >
-                                {photo.licenseLabel}
-                              </a>
-                            </>
-                          )}
-                          .
-                        </>
+                      {photo.creditId ? (
+                        <PhotoLink
+                          id={photo.creditId}
+                          label={photo.caption + regionalLabel}
+                        />
                       ) : (
-                        'Becca’s camera roll.'
+                        photo.caption + regionalLabel
                       )}
                     </figcaption>
                   </S.AreaThumbnail>
@@ -872,10 +903,10 @@ export default function AreasPage() {
                   {area.sourceLabel}
                 </S.SourceLink>
                 <S.CardActions>
-                  {area.route && (
-                    <Button href={area.route} size="2">
-                      Read the area guide
-                    </Button>
+                  {guidePath && (
+                    <S.GuideAction href={guidePath}>
+                      Read the {guideName} guide
+                    </S.GuideAction>
                   )}
                   {area.listingUrl && (
                     <>
@@ -904,8 +935,10 @@ export default function AreasPage() {
           })}
           {filteredAreas.length === 0 && (
             <S.EmptyState>
-              <strong>No areas match those filters.</strong>
-              <span>Clear a filter or try a broader search.</span>
+              <strong>No area comparisons match those filters.</strong>
+              <span>
+                Clear a filter or <a href="#area-guides">browse all guides by place</a>.
+              </span>
             </S.EmptyState>
           )}
         </S.AreaGrid>
@@ -1039,6 +1072,7 @@ export default function AreasPage() {
       <FaqPreview
         id="huntsville-qa"
         title="Huntsville questions buyers ask first"
+        moreHref="/huntsville-faq"
         items={[huntsvilleFaq[0], huntsvilleFaq[2], huntsvilleFaq[4], huntsvilleFaq[5]]}
       />
       <LiveMlsDrawer target={listing} onClose={() => setListing(null)} />

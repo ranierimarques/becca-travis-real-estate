@@ -2,96 +2,62 @@ import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'ne
 import { MetaSEO } from '@/common'
 import { AreaGuide, areaGuides } from '@/resources/community-guides/areas'
 import * as S from '@/resources/community-guides/styles'
+import { PhotoLink } from '../../components/shared/photo-link'
 
 type Photo = {
   src: string
   alt: string
-  credit: string
-  source?: string
-  license?: string
-  licenseLabel?: string
-  caption?: string
-  changes?: string
+  caption: string
+  creditId?: string
 }
 const photos: Record<string, Photo> = {
   'downtown-huntsville': {
     src: 'https://upload.wikimedia.org/wikipedia/commons/e/ef/Big_Spring_Park.jpg',
     alt: 'Big Spring Park in downtown Huntsville',
-    credit: 'BullDawg2021',
-    source: 'https://commons.wikimedia.org/wiki/File:Big_Spring_Park.jpg',
-    license: 'https://creativecommons.org/licenses/by/4.0/',
-    licenseLabel: 'CC BY 4.0',
+    creditId: 'big-spring-park',
+    caption: 'Big Spring Park, Huntsville',
   },
   'old-town': {
     src: 'https://upload.wikimedia.org/wikipedia/commons/8/85/600s_Holmes_Ave_Huntsville_Oct_2011.jpg',
     alt: 'Holmes Avenue in the Old Town historic district of Huntsville',
-    credit: 'Chris Pruitt',
-    source:
-      'https://commons.wikimedia.org/wiki/File:600s_Holmes_Ave_Huntsville_Oct_2011.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    licenseLabel: 'CC BY SA 3.0',
+    creditId: 'old-town',
+    caption: 'Holmes Avenue, Old Town',
   },
   hartselle: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/100s_Main_St_Hartselle_Feb_2012_01.jpg',
     alt: 'Main Street in downtown Hartselle, Alabama',
-    credit: 'Chris Pruitt',
-    source:
-      'https://commons.wikimedia.org/wiki/File:100s_Main_St_Hartselle_Feb_2012_01.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    licenseLabel: 'CC BY SA 3.0',
+    creditId: 'hartselle',
+    caption: 'Main Street, Hartselle',
   },
   'monte-sano': {
     src: 'https://upload.wikimedia.org/wikipedia/commons/8/80/Monte_Sano_State_Park_Lodge_Overlook.jpg',
     alt: 'View from the lodge overlook at Monte Sano State Park',
-    credit: 'AquilaMMXI',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Monte_Sano_State_Park_Lodge_Overlook.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
+    creditId: 'monte-sano',
+    caption: 'Lodge Overlook, Monte Sano State Park',
   },
   'five-points': {
     src: 'https://upload.wikimedia.org/wikipedia/commons/b/bb/703_%26_705_Ward_Ave_Huntsville_Oct_2011.jpg',
     alt: 'Houses on Ward Avenue in the Five Points Historic District',
-    credit: 'Chris Pruitt',
-    source:
-      'https://commons.wikimedia.org/wiki/File:703_%26_705_Ward_Ave_Huntsville_Oct_2011.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    licenseLabel: 'CC BY SA 3.0',
+    creditId: 'five-points',
+    caption: 'Ward Avenue, Five Points',
   },
   guntersville: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Guntersville_City_and_Lake_%2835108179154%29.jpg',
     alt: 'Aerial view of Guntersville and the lake',
-    credit: 'formulanone',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Guntersville_City_and_Lake_(35108179154).jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/2.0/',
-    licenseLabel: 'CC BY SA 2.0',
-  },
-  madison: {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/5/55/Madison_Alabama_Downtown_2024.jpg',
-    alt: 'Downtown Madison, Alabama',
-    credit: 'Republic of Selmaria',
-    source: 'https://commons.wikimedia.org/wiki/File:Madison_Alabama_Downtown_2024.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
+    creditId: 'guntersville',
+    caption: 'Guntersville and Lake Guntersville',
   },
   twickenham: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/9/9e/Cox_House%2C_Huntsville%2C_AL._Twickenham.jpg',
     alt: 'Cox House in Huntsville’s Twickenham Historic District',
-    credit: 'Voxinferior',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Cox_House,_Huntsville,_AL._Twickenham.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
+    creditId: 'twickenham',
+    caption: 'Cox House, Twickenham',
   },
   scottsboro: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Jackson_County_Courthouse%2C_Scottsboro%2C_Alabama.jpg',
     alt: 'Jackson County Courthouse in Scottsboro, Alabama',
-    credit: 'Carol M. Highsmith',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Jackson_County_Courthouse,_Scottsboro,_Alabama.jpg',
-    license: 'https://www.loc.gov/pictures/item/2010639631/',
-    licenseLabel: 'Public domain',
+    creditId: 'scottsboro',
+    caption: 'Jackson County Courthouse, Scottsboro',
   },
 }
 
@@ -101,34 +67,23 @@ const regionalPhotos: Record<string, Photo> = {
   park: {
     src: '/images/home-inspiration/big-spring-park-camera-roll.webp',
     alt: 'Fountain and lake at Big Spring Park in downtown Huntsville',
-    credit: 'Becca Travis',
-    caption:
-      'Big Spring Park in Huntsville. A North Alabama regional view from Becca’s camera roll.',
+    caption: 'Big Spring Park, Huntsville · regional view',
   },
   bridge: {
     src: '/images/home-inspiration/big-spring-red-bridge.webp',
     alt: 'Red bridge at Big Spring Park in downtown Huntsville',
-    credit: 'Becca Travis',
-    caption:
-      'Big Spring Park in Huntsville. A North Alabama regional view from Becca’s camera roll.',
+    caption: 'Big Spring Park, Huntsville · regional view',
   },
   mountain: {
     src: '/images/home-inspiration/monte-sano-overlook.webp',
     alt: 'Wooded hills seen from the Monte Sano area of Huntsville',
-    credit: 'Becca Travis',
-    caption:
-      'Monte Sano area in Huntsville. A North Alabama regional view from Becca’s camera roll.',
+    caption: 'Monte Sano, Huntsville · regional view',
   },
   hays: {
     src: '/images/real/hays-nature-preserve.webp',
     alt: 'Flint River Greenway bridge at Hays Nature Preserve in Huntsville',
-    credit: 'GranCavallo',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Hays_Nature_Preserve_-_Flint_River_Greenway_Bridge.jpg',
-    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    licenseLabel: 'CC BY SA 4.0',
-    caption: 'Hays Nature Preserve in Huntsville. A North Alabama regional view.',
-    changes: 'Cropped.',
+    creditId: 'hays',
+    caption: 'Hays Nature Preserve, Huntsville · regional view',
   },
 }
 
@@ -193,17 +148,10 @@ export default function AreaPage({
         <S.Photo>
           <img src={photo.src} alt={photo.alt} loading="lazy" />
           <figcaption>
-            {photo.caption && <>{photo.caption} </>}
-            {photo.source && (
-              <>
-                Photo by <a href={photo.source}>{photo.credit}</a>
-                {photo.license && (
-                  <>
-                    , <a href={photo.license}>{photo.licenseLabel}</a>
-                  </>
-                )}
-                . {photo.changes || 'No changes made.'}
-              </>
+            {photo.creditId ? (
+              <PhotoLink id={photo.creditId} label={photo.caption} />
+            ) : (
+              photo.caption
             )}
           </figcaption>
         </S.Photo>

@@ -309,7 +309,7 @@ export default function MoveTools() {
           <a href="https://www.madisoncity.k12.al.us/school-zones-2">
             Madison City Schools
           </a>{' '}
-          — choose Address Lookup. This page also links to Limestone County zoning.
+          — choose School Locator. This page also links to Limestone County zoning.
         </p>
         <p>
           <a href="https://www.mcssk12.org/enrollment/school-zone">
@@ -322,11 +322,15 @@ export default function MoveTools() {
       <section id="madison">
         <h2>Does a Madison mailing address mean Madison city limits?</h2>
         <p>
-          <time dateTime="2026-12-21">December 21, 2026</time>
+          <time dateTime="2026-12-26">December 26, 2026</time>
         </p>
         <p>
-          A listing in ZIP code 35756 might say Madison on the envelope. Before choosing
-          it for a particular school or utility service, check the property itself.
+          No. In ZIP code 35756, the city on the envelope can differ from the city on the
+          county tax record.{' '}
+          <Link href="/areas/madison#school-zones">
+            See how two Madison addresses can lead to different districts
+          </Link>
+          .
         </p>
         <ol>
           <li>
@@ -338,7 +342,8 @@ export default function MoveTools() {
             <a href="https://www.madisoncity.k12.al.us/school-zones-2">
               district’s address guide
             </a>
-            . Match the lot and check the jurisdiction shown for that parcel.
+            . Match the lot and check the latest tax year. Look for the tax district in
+            Madison County or the municipality in Limestone County.
           </li>
           <li>
             If the boundary is unclear, call{' '}

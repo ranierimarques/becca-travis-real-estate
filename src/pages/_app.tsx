@@ -146,6 +146,14 @@ function MyApp({ Component, pageProps }: AppProps) {
           const target=document.querySelector<HTMLElement>('main') || document.getElementById('bt-start')
           if(target){event.preventDefault(); target.tabIndex=-1;target.focus();target.scrollIntoView()}
         }}>{isPortugueseBuyerRoute?'Ir para o conteúdo':'Skip to main content'}</a>
+        <div className="btBroker" lang="en">Coldwell Banker First</div>
+        <style>{`
+          .btBroker{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;text-align:center;line-height:1.1;background:#fffaf6;color:#58243c;padding:14px 10px 16px;font-size:clamp(29px,10vw,64px);border-bottom:1px solid #ead8d6}
+          @media(max-width:1023px){html{scroll-padding-top:86px}}
+          @media(max-width:639px){main h1{font-size:clamp(27px,8.7vw,40px)!important;line-height:1.18!important}}
+          @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+          @media print{.btBroker{font-size:22pt;padding:8pt 0}}
+        `}</style>
         {isPortugueseBuyerRoute ? <AgenciamentoHeader /> : <Navbar />}
         <span id="bt-start" tabIndex={-1} />
         <Component {...pageProps} />
@@ -157,7 +165,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         {!isSellerRoute && process.env.NEXT_PUBLIC_AI_ASSISTANT_ENABLED === 'true' && (
           <AiAssistant />
         )}
-        {process.env.NEXT_PUBLIC_VERCEL_ENV !== 'production' && <DevTools />}
+        {process.env.NODE_ENV === 'development' && <DevTools />}
       </Hydrate>
     </QueryClientProvider>
   )

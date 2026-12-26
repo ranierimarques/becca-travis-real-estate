@@ -43,7 +43,7 @@ export const StickyNav = styled('nav', {
   top: 0,
   zIndex: 10,
   display: 'flex',
-  justifyContent: 'center',
+  justifyContent: 'safe center',
   gap: 4,
   padding: '8px max(18px, calc((100vw - 1180px) / 2))',
   overflowX: 'auto',
@@ -60,6 +60,7 @@ export const StickyNav = styled('nav', {
     textDecoration: 'none',
   },
   '& a:hover, & a:focus-visible': { background: '$tangerine5' },
+  '& a:focus-visible': { outline: '2px solid $colors$magenta6', outlineOffset: -2 },
   '@bp4': { top: 70, justifyContent: 'flex-start' },
 })
 
@@ -86,6 +87,63 @@ export const Note = styled('p', {
   lineHeight: 1.6,
 })
 
+const textLink = {
+  color: '$magenta6',
+  fontWeight: 600,
+  textDecoration: 'underline',
+  textUnderlineOffset: '0.2em',
+  '&:hover': { textDecorationThickness: '2px' },
+  '&:focus-visible': { outline: '2px solid $colors$magenta6', outlineOffset: 2 },
+} as const
+
+export const Directory = styled('nav', {
+  padding: '40px 0',
+  '& p': { marginBottom: 20 },
+  '& a': textLink,
+  '@bp2': { padding: '28px 0' },
+})
+
+export const GuideRow = styled('div', {
+  display: 'grid',
+  gridTemplateColumns: 'minmax(180px, 24%) minmax(0, 1fr)',
+  alignItems: 'baseline',
+  gap: '4px 24px',
+  padding: '10px 0',
+  borderTop: '1px solid $colors$grayW8',
+  '& h3': { color: '$gray1', fontSize: 17, fontWeight: 500, lineHeight: 1.4 },
+  '@bp3': { gridTemplateColumns: 'minmax(0, 1fr)', padding: '14px 0' },
+})
+
+export const GuideList = styled('ul', {
+  display: 'flex',
+  flexWrap: 'wrap',
+  columnGap: 22,
+  '& li': { minWidth: 0 },
+  '& a': {
+    ...textLink,
+    display: 'inline-flex',
+    alignItems: 'center',
+    minHeight: 40,
+    fontSize: 14,
+    lineHeight: 1.5,
+    overflowWrap: 'anywhere',
+    scrollMarginTop: 140,
+  },
+  '@bp3': { columnGap: 18, '& a': { minHeight: 44 } },
+})
+
+export const GuideAction = styled('a', {
+  display: 'inline-block',
+  padding: '12px 16px',
+  borderRadius: 5,
+  background: '$magenta6',
+  color: '$white',
+  fontSize: 14,
+  lineHeight: 1.5,
+  '&:hover': { textDecoration: 'underline' },
+  '&:focus-visible': { outline: '2px solid $colors$magenta6', outlineOffset: 3 },
+})
+
 export const Filters = styled('div', {
   display: 'grid',
   gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
@@ -98,7 +156,7 @@ export const Filters = styled('div', {
   borderBottom: '1px solid $colors$grayW8',
   '@bp4': { gridTemplateColumns: '1fr 1fr' },
   '@bp2': {
-    width: 'calc(100vw - 48px)',
+    width: '100%',
     gridTemplateColumns: 'minmax(0, 1fr)',
     gap: 18,
     padding: '16px 0',
@@ -142,9 +200,9 @@ export const ResultCount = styled('p', {
   fontSize: 13,
 })
 export const FilterNote = styled('p', {
-  margin: '-6px 0 12px',
-  color: '$gray3',
-  fontSize: 12,
+  margin: '8px 0 12px',
+  color: '$gray2',
+  fontSize: 14,
   lineHeight: 1.5,
 })
 export const EmptyState = styled('div', {
@@ -156,6 +214,7 @@ export const EmptyState = styled('div', {
   fontSize: 14,
   lineHeight: 1.5,
   '& strong': { color: '$gray1', fontWeight: 600 },
+  '& a': textLink,
 })
 
 export const AreaGrid = styled('div', {
@@ -186,6 +245,10 @@ export const AreaCard = styled('article', {
   background: '$white',
   transition: 'border-color 160ms ease',
   '&:hover': { borderColor: '$magenta6' },
+  '& a:focus-visible, & button:focus-visible': {
+    outline: '2px solid $colors$magenta6',
+    outlineOffset: 2,
+  },
 })
 export const AreaPreview = styled('div', {
   display: 'grid',
@@ -194,15 +257,23 @@ export const AreaPreview = styled('div', {
   gap: 16,
   width: '100%',
   minWidth: 0,
-  '@bp2': { gridTemplateColumns: '104px minmax(0, 1fr)', gap: 14 },
+  '@bp4': { gridTemplateColumns: '104px minmax(0, 1fr)', gap: 14 },
+  '@bp1': { gridTemplateColumns: 'minmax(0, 1fr)' },
 })
 export const AreaThumbnail = styled('figure', {
   margin: 0,
   minWidth: 0,
   '& img': { width: '100%', height: 88, objectFit: 'cover', borderRadius: 6 },
-  '& figcaption': { marginTop: 5, color: '$gray3', fontSize: 10, lineHeight: 1.4 },
+  '& figcaption': {
+    marginTop: 5,
+    color: '$gray2',
+    fontSize: 12,
+    lineHeight: 1.4,
+    overflowWrap: 'anywhere',
+  },
   '& a': { color: '$magenta6', textDecoration: 'underline' },
   '@bp2': { '& img': { height: 76 } },
+  '@bp1': { '& img': { height: 144 } },
 })
 export const AreaPreviewCopy = styled('div', {
   display: 'grid',
@@ -240,12 +311,15 @@ export const TaxZoneTag = styled('span', {
 })
 
 export const SourceLink = styled('a', {
+  display: 'inline-block',
+  minHeight: 28,
   color: '$gray3',
   fontSize: 13,
   lineHeight: 1.45,
   textDecoration: 'underline',
 })
 export const ListingLink = styled('a', {
+  minHeight: 28,
   display: 'inline-block',
   color: '$magenta6',
   fontSize: 13,
@@ -259,6 +333,7 @@ export const CardActions = styled('div', {
   alignItems: 'center',
   gap: '10px 18px',
   marginTop: 'auto',
+  maxWidth: '100%',
 })
 export const InlineNote = styled('p', {
   maxWidth: 900,
@@ -286,7 +361,8 @@ export const SearchInput = styled('input', {
   background: '$white',
   color: '$gray1',
   fontFamily: 'inherit',
-  fontSize: 14,
+  fontSize: 16,
+  minWidth: 0,
   '&:focus-visible': { outline: '2px solid $colors$magenta6', outlineOffset: 2 },
 })
 
@@ -326,7 +402,8 @@ export const RouteInput = styled('input', {
   background: '$white',
   color: '$gray1',
   fontFamily: 'inherit',
-  fontSize: 14,
+  fontSize: 16,
+  minWidth: 0,
   '&:focus-visible': { outline: '2px solid $colors$magenta6', outlineOffset: 2 },
 })
 
@@ -344,16 +421,16 @@ export const RouteLink = styled('a', {
   '&:focus-visible': { outline: '2px solid $colors$magenta6', outlineOffset: 3 },
 })
 export const ResetButton = styled('button', {
+  ...textLink,
   justifySelf: 'start',
+  minHeight: 36,
   border: 0,
   padding: 0,
   background: 'transparent',
   color: '$magenta6',
   cursor: 'pointer',
   fontFamily: 'inherit',
-  fontSize: 12,
-  fontWeight: 600,
-  textDecoration: 'underline',
+  fontSize: 14,
 })
 
 export const HeroInner = styled('div', {
@@ -376,11 +453,8 @@ export const HeroActions = styled('div', {
   marginTop: 24,
 })
 export const HeroTextLink = styled('a', {
-  color: '$magenta6',
-  fontSize: 13,
-  fontWeight: 600,
-  textDecoration: 'none',
-  '&:hover, &:focus-visible': { textDecoration: 'underline' },
+  ...textLink,
+  fontSize: 14,
 })
 export const HeroFigure = styled('figure', { minWidth: 0, margin: 0 })
 export const HeroImage = styled('div', {
@@ -395,7 +469,7 @@ export const HeroImage = styled('div', {
 })
 export const ImageCaption = styled('figcaption', {
   marginTop: 9,
-  color: '$gray3',
+  color: '$gray2',
   fontSize: 12,
   lineHeight: 1.4,
 })
@@ -421,7 +495,7 @@ export const ScenePhotoLabel = styled('a', {
   position: 'absolute',
   inset: 'auto 0 0',
   padding: '36px 16px 14px',
-  background: 'linear-gradient(transparent, rgba(24, 25, 33, 0.78))',
+  background: 'linear-gradient(transparent, rgba(24, 25, 33, 0.84) 32px)',
   color: 'white',
   fontSize: 17,
   fontWeight: 600,
@@ -435,12 +509,6 @@ export const SceneDetail = styled('p', {
   color: '$gray2',
   fontSize: 13,
   lineHeight: 1.5,
-})
-export const SceneCredit = styled('a', {
-  color: '$gray3',
-  fontSize: 11,
-  lineHeight: 1.4,
-  textDecoration: 'underline',
 })
 export const CommuteOverview = styled('div', {
   display: 'grid',

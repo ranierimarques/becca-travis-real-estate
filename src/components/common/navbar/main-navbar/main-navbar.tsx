@@ -33,7 +33,11 @@ export function MainNavbar() {
 
   return (
     <S.Nav aria-label="Site navigation">
-      <S.Link href="/" onClick={hiddenMenuVisibility}>
+      <S.Link
+        href="/"
+        aria-label="Becca Travis, Associate Broker · AL 000126941-1, home"
+        onClick={hiddenMenuVisibility}
+      >
         <Svg.Logo />
         <S.Credential>Associate Broker · AL 000126941-1</S.Credential>
       </S.Link>
@@ -50,7 +54,13 @@ export function MainNavbar() {
         <DropdownLanguage>
           <S.LargeLanguage aria-hidden="true" />
         </DropdownLanguage>
-        <button type="button" aria-label={isOpen?'Close navigation':'Open navigation'} aria-expanded={isOpen} style={{background:'transparent',border:0,padding:0}} onClick={toggleMenuVisibility}>
+        <button
+          type="button"
+          aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={isOpen}
+          style={{ background: 'transparent', border: 0, padding: 0 }}
+          onClick={toggleMenuVisibility}
+        >
           <S.MobileBars aria-hidden="true" isVisible={!isOpen} />
           <S.MobileClose aria-hidden="true" isVisible={isOpen} />
         </button>

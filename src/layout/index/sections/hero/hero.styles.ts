@@ -22,7 +22,8 @@ export const Title = styled('h1', {
 })
 
 export const HelperText = styled('span', {
-  margin: '24px 0 0',
+  margin: '24px 20px 0',
+  maxWidth: 'min(520px, calc(100% - 40px))',
 
   fontSize: 14,
   fontWeight: 400,

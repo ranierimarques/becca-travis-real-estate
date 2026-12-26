@@ -2,6 +2,8 @@ import NextLink from 'next/link'
 import { styled } from 'stitches.config'
 
 export const Link = styled(NextLink, {
+  display: 'inline-block',
+  minHeight: 28,
   fontWeight: '400',
   fontSize: '14px',
   lineHeight: '21px',

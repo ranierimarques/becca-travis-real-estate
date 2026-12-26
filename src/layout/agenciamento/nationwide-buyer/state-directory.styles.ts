@@ -198,7 +198,7 @@ export const StateLink = styled(Link, {
     },
 
     '& small': {
-      color: '#8b7480',
+      color: '#68515f',
       fontSize: 11,
     },
   },
