@@ -3,6 +3,7 @@ import request, { gql } from 'graphql-request'
 import getReadingTime from 'reading-time'
 import { MetaSEO } from '@/common'
 import { Post } from '@/layout/post-slug/sections'
+import { withHuntsvilleVisit } from '@/resources/huntsville-visit'
 
 const PostPage: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({ data }) => {
   return (
@@ -75,12 +76,14 @@ export async function getStaticProps({ params }: GetStaticPropsParams) {
     }
   )
 
-  const readingTime = getReadingTime(data.post.postContent.text).text
+  const post = withHuntsvilleVisit(data.post)
+  const readingTime = getReadingTime(post.postContent.text).text
 
   return {
     props: {
       data: {
         ...data,
+        post,
         readingTime,
       },
     },

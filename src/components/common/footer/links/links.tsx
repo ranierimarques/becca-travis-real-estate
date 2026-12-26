@@ -16,6 +16,7 @@ const siteMapLinks = [
 const resourcesLinks = [
   { href: '/planning-tools', text: 'Free planning tools' },
   { href: '/listing-planner', text: 'Home selling planner' },
+  { href: '/home-repair-planner', text: 'Compare repair quotes' },
   { href: '/mortgage-offer-comparison', text: 'Compare mortgage offers' },
   { href: '/north-alabama-property-research', text: 'Property research guide' },
   { href: '/property-intel', text: 'Address research tool' },

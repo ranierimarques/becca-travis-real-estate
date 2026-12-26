@@ -24,6 +24,11 @@ const Page: NextPage = () => {
               buyer a credit? I’ll help you compare the homes that sold nearby, account
               for repairs and work back from your move date.
             </p>
+            <p>
+              <Link href="/home-repair-planner">
+                Compare HVAC and plumbing quotes before you list
+              </Link>
+            </p>
             <div className="seller-intro-actions">
               <Link href="/listing-planner" legacyBehavior>
                 <a className="seller-primary">Build my selling plan</a>

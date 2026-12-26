@@ -18,7 +18,7 @@ import { Section } from '@/template'
 
 const Page: NextPage = () => {
   return (
-    <main>
+    <main className="btHome">
       <MetaSEO
         canonicalPath="/"
         title="Huntsville Real Estate | Becca Travis"
@@ -57,7 +57,7 @@ const Page: NextPage = () => {
         </S.ImageWrapper>
         <S.ArrowDown />
       </Section>
-      <style>{`main > p a,main > nav a{color:#692c49;text-underline-offset:4px}main > nav a:hover{color:#58243c}`}</style>
+      <style jsx global>{`.btHome > p a,.btHome > nav a{color:#692c49;text-underline-offset:4px}.btHome > nav a:hover{color:#58243c}`}</style>
       <p
         style={{
           padding: '24px',

@@ -4,6 +4,7 @@ import request, { gql } from 'graphql-request'
 import getReadingTime from 'reading-time'
 import { Box, Flex, Pagination } from '@/common'
 import useDebounce from '@/resources/hooks/useDebounce'
+import { withHuntsvilleVisit } from '@/resources/huntsville-visit'
 import { Articles, Sidebar } from '.'
 import * as S from './latest.styles'
 import * as Svg from './svgs'
@@ -43,6 +44,7 @@ interface PostsQuery {
       text: string
     }
     createdAt: string
+    updatedAt: string
   }[]
 }
 
@@ -83,6 +85,7 @@ const query = gql`
         text
       }
       createdAt
+      updatedAt
     }
   }
 `
@@ -103,6 +106,7 @@ const query2 = gql`
         text
       }
       createdAt
+      updatedAt
     }
   }
 `
@@ -130,7 +134,7 @@ export function Latest({
     async function fetchData() {
       const data: PostsQuery = await request(baseURL, query, { tag: activeCategory })
 
-      const postsData = data.posts.map(post => ({
+      const postsData = data.posts.map(withHuntsvilleVisit).map(post => ({
         ...post,
         readingTime: getReadingTime(post.postContent.text).text,
       }))
@@ -154,7 +158,7 @@ export function Latest({
     async function fetchData() {
       const data: PostsQuery = await request(baseURL, query2, { search: debouncedValue })
 
-      const postsData = data.posts.map(post => ({
+      const postsData = data.posts.map(withHuntsvilleVisit).map(post => ({
         ...post,
         readingTime: getReadingTime(post.postContent.text).text,
       }))

@@ -50,8 +50,12 @@ export const Launcher = styled('button', {
   '& svg': { width: 17, height: 17 },
 
   '@bp2': {
-    right: 14,
-    bottom: 14,
+    position: 'relative',
+    display: 'flex',
+    margin: '16px auto 24px',
+    right: 'auto',
+    bottom: 'auto',
+    zIndex: 'auto',
     minHeight: 46,
     padding: '0 16px',
   },
