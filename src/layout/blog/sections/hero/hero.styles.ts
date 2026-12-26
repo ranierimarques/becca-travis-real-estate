@@ -71,7 +71,7 @@ export const Description = styled('p', {
   },
 })
 
-export const KeepExploring = styled('div', {
+export const KeepExploring = styled('button', {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'flex-start',
@@ -85,7 +85,8 @@ export const KeepExploring = styled('div', {
   lineHeight: '24px',
   color: '$magenta6',
 
-  opacity: '60%',
+  opacity: 1,
+  border: 0,
 
   backgroundColor: 'transparent',
 

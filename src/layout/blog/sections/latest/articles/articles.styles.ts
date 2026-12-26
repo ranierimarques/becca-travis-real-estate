@@ -74,7 +74,7 @@ export const ReadingTime = styled('span', {
   fontSize: '12px',
   lineHeight: '20px',
   textTransform: 'capitalize',
-  color: '$gray5',
+  color: '$gray3',
 
   marginLeft: 20,
 
@@ -100,7 +100,7 @@ export const ArticleDate = styled('span', {
   fontWeight: '400',
   fontSize: '12px',
   lineHeight: '20px',
-  color: '$gray5',
+  color: '$gray3',
 })
 
 export const ArticleTitle = styled('h4', {

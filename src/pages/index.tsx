@@ -57,7 +57,19 @@ const Page: NextPage = () => {
         </S.ImageWrapper>
         <S.ArrowDown />
       </Section>
-      <style jsx global>{`.btHome > p a,.btHome > nav a{color:#692c49;text-underline-offset:4px}.btHome > nav a:hover{color:#58243c}`}</style>
+      <style jsx global>{`
+        .btHome h1 {
+          font-size: clamp(25px, 7.8vw, 40px) !important;
+        }
+        .btHome > p a,
+        .btHome > nav a {
+          color: #692c49;
+          text-underline-offset: 4px;
+        }
+        .btHome > nav a:hover {
+          color: #58243c;
+        }
+      `}</style>
       <p
         style={{
           padding: '24px',

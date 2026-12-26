@@ -119,6 +119,8 @@ export function withHuntsvilleVisit<
     ...post,
     postTitle,
     postDescription,
+    postBanner: { url: '/images/real/big-spring-park.webp' },
+    postBannerAlt: 'Big Spring Park in downtown Huntsville, Alabama',
     updatedAt: revision,
     postContent: { ...post.postContent, text, raw: { children } },
   }

@@ -207,7 +207,7 @@ export function Latest({
             <Dialog.Trigger asChild>
               <S.Filter>
                 Filter
-                <Svg.Filter />
+                <Svg.Filter aria-hidden="true" />
               </S.Filter>
             </Dialog.Trigger>
             <Dialog.Portal>
@@ -256,7 +256,8 @@ export function Latest({
         <S.InputWrapper>
           <S.Input
             type="text"
-            placeholder="What do you want to search?"
+            aria-label="Search guides"
+            placeholder="Search guides"
             value={searchValue}
             onChange={onChange}
           />

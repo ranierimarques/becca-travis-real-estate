@@ -6,6 +6,7 @@ export const Container = styled('div', {
 })
 
 export const Content = styled('div', {
+  overflowWrap: 'anywhere',
   '@bp4': {
     px: '40px',
   },
@@ -21,6 +22,9 @@ export const Content = styled('div', {
 })
 
 export const Header = styled('div', {
+  width: '100%',
+  minWidth: 0,
+  overflowWrap: 'anywhere',
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
