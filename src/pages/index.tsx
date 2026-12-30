@@ -69,6 +69,63 @@ const Page: NextPage = () => {
         .btHome > nav a:hover {
           color: #58243c;
         }
+
+        .btHome .agentGuide {
+          max-width: 46rem;
+          margin: auto;
+          padding: 2rem clamp(12px, 4vw, 32px);
+          color: #402235;
+          background: white;
+          line-height: 1.6;
+          overflow-wrap: anywhere;
+        }
+        .btHome .agentGuide h2,
+        .btHome .agentGuide caption {
+          color: #632045;
+          font-weight: 700;
+          line-height: 1.25;
+          text-align: left;
+        }
+        .btHome .agentGuide h2 {
+          font-size: clamp(1.4rem, 4vw, 2rem);
+        }
+        .btHome .agentGuide p,
+        .btHome .agentGuide div {
+          margin: 1rem 0;
+        }
+        .btHome .agentGuide div {
+          border-top: 1px solid #dac6d1;
+          padding-top: 1.5rem;
+        }
+        .btHome .agentGuide a {
+          color: #692c49;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+        .btHome .agentGuide table {
+          width: 100%;
+          border-collapse: collapse;
+          font-variant-numeric: tabular-nums;
+        }
+        .btHome .agentGuide caption {
+          padding: 1rem 0;
+          font-size: 1.125rem;
+        }
+        .btHome .agentGuide th,
+        .btHome .agentGuide td {
+          padding: 0.6rem 0.25rem;
+          border-bottom: 1px solid #dac6d1;
+          text-align: right;
+        }
+        .btHome .agentGuide th:first-child {
+          text-align: left;
+          width: 40%;
+        }
+        .btHome .agentGuide thead,
+        .btHome .agentGuide tbody tr:last-child {
+          background: #fff5ef;
+          font-weight: 700;
+        }
       `}</style>
       <p
         style={{
@@ -173,74 +230,20 @@ const Page: NextPage = () => {
           <h2>Como escolher um corretor de imóveis em Huntsville?</h2>
           <p>
             Peça ao corretor que explique uma decisão que você precisa tomar. Para
-            comprar, compare o custo mensal, os registros dos imóveis e o trajeto até
-            o trabalho. Para vender, peça uma simulação por escrito com diferentes
-            preços e datas de fechamento.
+            comprar, compare o custo mensal, os registros dos imóveis e o trajeto até o
+            trabalho. Para vender, peça uma simulação por escrito com diferentes preços e
+            datas de fechamento.
           </p>
           <p>
-            No exemplo acima, a proposta A de US$ 405.000 deixa US$ 395.800 após
-            descontar US$ 8.000 em créditos ao comprador e US$ 1.200 em despesas
-            adicionais. A proposta B de US$ 400.000 deixa US$ 398.500 após o crédito
-            de US$ 1.500. São <strong>US$ 2.700 a mais</strong> antes das despesas
-            comuns às duas propostas. Compare também o financiamento, as condições
-            da oferta e as chances de concluir a venda.
+            No exemplo acima, a proposta A de US$ 405.000 deixa US$ 395.800 após descontar
+            US$ 8.000 em créditos ao comprador e US$ 1.200 em despesas adicionais. A
+            proposta B de US$ 400.000 deixa US$ 398.500 após o crédito de US$ 1.500. São{' '}
+            <strong>US$ 2.700 a mais</strong> antes das despesas comuns às duas propostas.
+            Compare também o financiamento, as condições da oferta e as chances de
+            concluir a venda.
           </p>
           <Link href="/agenciamento">Atendimento em português</Link>
         </div>
-        <style jsx>{`
-          .agentGuide {
-            max-width: 46rem;
-            margin: auto;
-            padding: 2rem clamp(12px, 4vw, 32px);
-            color: #402235;
-            background: white;
-            line-height: 1.6;
-            overflow-wrap: anywhere;
-          }
-          h2, caption {
-            color: #632045;
-            font-weight: 700;
-            line-height: 1.25;
-            text-align: left;
-          }
-          h2 {
-            font-size: clamp(1.4rem, 4vw, 2rem);
-          }
-          p, div {
-            margin: 1rem 0;
-          }
-          div {
-            border-top: 1px solid #dac6d1;
-            padding-top: 1.5rem;
-          }
-          .agentGuide :global(a) {
-            color: #692c49;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-          }
-          table {
-            width: 100%;
-            border-collapse: collapse;
-            font-variant-numeric: tabular-nums;
-          }
-          caption {
-            padding: 1rem 0;
-            font-size: 1.125rem;
-          }
-          th, td {
-            padding: 0.6rem 0.25rem;
-            border-bottom: 1px solid #dac6d1;
-            text-align: right;
-          }
-          th:first-child {
-            text-align: left;
-            width: 40%;
-          }
-          thead, tbody tr:last-child {
-            background: #fff5ef;
-            font-weight: 700;
-          }
-        `}</style>
       </section>
       <Services />
       <div
