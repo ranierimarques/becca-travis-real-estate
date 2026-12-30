@@ -21,7 +21,7 @@ const Page: NextPage = () => {
     <main className="btHome">
       <MetaSEO
         canonicalPath="/"
-        title="Huntsville Real Estate | Becca Travis"
+        title="Huntsville, AL Real Estate Agent | Becca Travis | English & Português"
         description="Buy or sell in Huntsville, Madison and North Alabama with Becca Travis, Coldwell Banker First. Relocation help in English and Brazilian Portuguese."
         image="/images/home-inspiration/living-room-fireplace.webp"
         alt="Bright living room with a fireplace and windows"
@@ -116,6 +116,132 @@ const Page: NextPage = () => {
         </Link>
       </nav>
       <BuyerPaths />
+      <section className="agentGuide" aria-labelledby="choose-agent">
+        <h2 id="choose-agent">How do I choose a real estate agent in Huntsville?</h2>
+        <p>
+          Ask each agent to walk you through a decision you face. Buying? Bring two homes
+          and ask what could change your monthly costs, which property records to check
+          and how each commute would fit your day. Selling? Ask for a written comparison
+          of what you could keep at different prices and closing dates.
+        </p>
+        <p>
+          <Link href="/north-alabama-property-research">Research a property</Link>
+          {' · '}
+          <Link href="/move-tools">Compare moving costs</Link>
+        </p>
+        <table>
+          <caption>Which offer leaves you more? A hypothetical Huntsville sale</caption>
+          <thead>
+            <tr>
+              <th scope="col">Offer terms</th>
+              <th scope="col">Offer A</th>
+              <th scope="col">Offer B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Purchase price</th>
+              <td>$405,000</td>
+              <td>$400,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Seller credits</th>
+              <td>$8,000</td>
+              <td>$1,500</td>
+            </tr>
+            <tr>
+              <th scope="row">Extra costs until closing</th>
+              <td>$1,200</td>
+              <td>$0</td>
+            </tr>
+            <tr>
+              <th scope="row">Before shared expenses</th>
+              <td>$395,800</td>
+              <td>$398,500</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Offer B starts $5,000 lower but costs you $7,700 less. That leaves you
+          <strong> $2,700 more</strong>. Compare financing, contingencies and the
+          likelihood of closing before deciding.
+        </p>
+        <p>
+          <Link href="/fsbo-huntsville-al">Compare your selling options</Link>
+        </p>
+        <div lang="pt-BR">
+          <h2>Como escolher um corretor de imóveis em Huntsville?</h2>
+          <p>
+            Peça ao corretor que explique uma decisão que você precisa tomar. Para
+            comprar, compare o custo mensal, os registros dos imóveis e o trajeto até
+            o trabalho. Para vender, peça uma simulação por escrito com diferentes
+            preços e datas de fechamento.
+          </p>
+          <p>
+            No exemplo acima, a proposta A de US$ 405.000 deixa US$ 395.800 após
+            descontar US$ 8.000 em créditos ao comprador e US$ 1.200 em despesas
+            adicionais. A proposta B de US$ 400.000 deixa US$ 398.500 após o crédito
+            de US$ 1.500. São <strong>US$ 2.700 a mais</strong> antes das despesas
+            comuns às duas propostas. Compare também o financiamento, as condições
+            da oferta e as chances de concluir a venda.
+          </p>
+          <Link href="/agenciamento">Atendimento em português</Link>
+        </div>
+        <style jsx>{`
+          .agentGuide {
+            max-width: 46rem;
+            margin: auto;
+            padding: 2rem clamp(12px, 4vw, 32px);
+            color: #402235;
+            background: white;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+          }
+          h2, caption {
+            color: #632045;
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: left;
+          }
+          h2 {
+            font-size: clamp(1.4rem, 4vw, 2rem);
+          }
+          p, div {
+            margin: 1rem 0;
+          }
+          div {
+            border-top: 1px solid #dac6d1;
+            padding-top: 1.5rem;
+          }
+          .agentGuide :global(a) {
+            color: #692c49;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+          }
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            font-variant-numeric: tabular-nums;
+          }
+          caption {
+            padding: 1rem 0;
+            font-size: 1.125rem;
+          }
+          th, td {
+            padding: 0.6rem 0.25rem;
+            border-bottom: 1px solid #dac6d1;
+            text-align: right;
+          }
+          th:first-child {
+            text-align: left;
+            width: 40%;
+          }
+          thead, tbody tr:last-child {
+            background: #fff5ef;
+            font-weight: 700;
+          }
+        `}</style>
+      </section>
       <Services />
       <div
         style={
